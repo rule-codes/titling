@@ -1,0 +1,23 @@
+public import Picture
+
+extension Titling.Title {
+    /// A title at an instant: for each of its glyphs in order, one for each glyph its runs are set as, how far
+    /// it has entered, 0 to 1 and past 1 in a spring's overshoot; a glyph without one is hidden.
+    public struct Moment: Sendable, Hashable {
+        public var letters: [Double]
+
+        public init(_ letters: [Double]) {
+            self.letters = letters
+        }
+    }
+}
+
+extension Titling.Title.Moment {
+    /// No letters.
+    public static let hidden = Self([])
+
+    /// Some letters in place.
+    public static func resting(_ letters: Cardinal) -> Self {
+        Self(Swift.Array(repeating: 1, count: Int(clamping: letters)))
+    }
+}
