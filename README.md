@@ -1,7 +1,5 @@
 # titling
 
-Private until the film packages are shown together.
-
 Use this package when a film drawn as pictures of swift-picture needs lettering over it: a caption, a told film's subtitles, a headline, a title whose letters arrive one by one, a wall of moving type, a bare counter, a readout, and a terminal's lines with their typing. Each is drawn by `Picture.init(_:at:)` at a moment your own timeline makes, a `Timeline.Track` of swift-timeline or anything else, and lays over whatever else the frame holds. Setting type is swift-typesetting's through swift-picture, and the pictures are drawn by swift-picture's renderers. Drawn stand-ins for an interface are swift-mockup's.
 
 ## Laws
