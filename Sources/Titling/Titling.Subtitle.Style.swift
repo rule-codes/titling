@@ -6,7 +6,8 @@ extension Titling.Subtitle {
     /// take and the least share of the ink's size it is set at to fit them; the opacity of a word in full;
     /// how far below its place a word stands and how blurred it is before it has come in; how the words are
     /// blended with what is under them; how far above its baseline a word's ink may reach, as a share of its
-    /// size; and the band laid under the words, made from the highest point they reach.
+    /// size, and how far below it, likewise; and the band laid under the words, made from the highest point
+    /// they reach.
     public struct Style: Sendable {
         public var ink: Picture.Ink
 
@@ -30,6 +31,9 @@ extension Titling.Subtitle {
 
         public var ascent: Double
 
+        /// How far below its baseline a word's ink may reach, as a share of its size.
+        public var descent: Double
+
         /// What is laid under the words, from the highest point they reach; nil for nothing.
         public var band: (@Sendable (_ top: Double) -> Picture.Element?)?
 
@@ -44,6 +48,7 @@ extension Titling.Subtitle {
             blur: (whole: Double, coming: Double),
             blend: W3C.Compositing.BlendMode,
             ascent: Double,
+            descent: Double = 0.25,
             band: (@Sendable (_ top: Double) -> Picture.Element?)?
         ) {
             self.ink = ink
@@ -56,6 +61,7 @@ extension Titling.Subtitle {
             self.blur = blur
             self.blend = blend
             self.ascent = ascent
+            self.descent = descent
             self.band = band
         }
     }

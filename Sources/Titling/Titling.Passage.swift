@@ -45,18 +45,23 @@ extension Titling {
             var words: [Word] = []
             var row = 0
             for paragraph in text.split(separator: "\n", omittingEmptySubsequences: false) {
-                var x = 0.0
+                var set: [(text: Typesetting.Text, bare: Double)] = []
                 for said in paragraph.split(separator: " ") {
                     let word = try style.ink.text(Swift.String(said))
-                    if x > 0, x + space + word.width > style.measure {
-                        row += 1
-                        x = 0
-                    }
-                    let left = x > 0 ? x + space : 0
-                    words.append(Word(text: word, x: place[0] + left, baseline: place[1] + Double(row) * size * style.leading, row: row))
-                    x = left + word.width
+                    let trimmed = Self.bare(said)
+                    let bare = trimmed.count == said.count || trimmed.isEmpty ? word.width : try style.ink.text(Swift.String(trimmed)).width
+                    set.append((word, bare))
                 }
-                row += 1
+                for span in Self.rows(set.map(\.text.width), space: space, measure: style.measure) {
+                    var x = 0.0
+                    for index in span {
+                        let left = x > 0 ? x + space : 0
+                        words.append(Word(text: set[index].text, x: place[0] + left, baseline: place[1] + Double(row) * size * style.leading, row: row, bare: set[index].bare))
+                        x = left + set[index].text.width
+                    }
+                    row += 1
+                }
+                if set.isEmpty { row += 1 }
             }
             self.words = words
             self.cited = try source.map { source throws(Typesetting.Error) in try style.source.text(source) }
@@ -75,29 +80,63 @@ extension Titling.Passage {
         last + style.gap * style.ink.size
     }
 
+    /// `word` without the punctuation that ends it.
+    static func bare(_ word: Substring) -> Substring {
+        var word = word
+        while let last = word.last, last.isPunctuation { word = word.dropLast() }
+        return word
+    }
+
+    /// Words of `widths` broken into rows within `measure`, `space` between two words of a row: a row breaks
+    /// before a word that would end beyond the measure. Where that leaves a single word alone in the last of
+    /// several rows, the word before it comes down to stand with it, if the row above has more than two.
+    static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
+        var rows: [Range<Int>] = []
+        var from = 0
+        var x = 0.0
+        for index in widths.indices {
+            if x > 0, x + space + widths[index] > measure {
+                rows.append(from..<index)
+                from = index
+                x = 0
+            }
+            x = (x > 0 ? x + space : 0) + widths[index]
+        }
+        if from < widths.count { rows.append(from..<widths.count) }
+        if rows.count > 1, let last = rows.last, last.count == 1, rows[rows.count - 2].count > 2 {
+            rows[rows.count - 2] = rows[rows.count - 2].lowerBound..<(last.lowerBound - 1)
+            rows[rows.count - 1] = (last.lowerBound - 1)..<last.upperBound
+        }
+        return rows
+    }
+
     /// The words of `text` that `phrase` covers, counted as a passage counts them; nil where the phrase's
-    /// words do not stand in the text in that order, one after another.
+    /// words do not stand in the text in that order, one after another. The phrase's last word also stands
+    /// where the text's word ends in punctuation the phrase leaves out.
     public static func span(of phrase: Swift.String, in text: Swift.String) -> Range<Int>? {
         let all = text.split(whereSeparator: { $0 == " " || $0 == "\n" })
         let wanted = phrase.split(separator: " ")
-        guard !wanted.isEmpty, all.count >= wanted.count else { return nil }
-        for start in 0...(all.count - wanted.count) where all[start..<start + wanted.count].elementsEqual(wanted) {
-            return start..<start + wanted.count
+        guard let end = wanted.last, all.count >= wanted.count else { return nil }
+        for start in 0...(all.count - wanted.count) where all[start..<start + wanted.count - 1].elementsEqual(wanted.dropLast()) {
+            let last = all[start + wanted.count - 1]
+            if last == end || bare(last) == end { return start..<start + wanted.count }
         }
         return nil
     }
 
     /// The stretches a mark's rule takes, one for each row its words stand in: from the first word's left
-    /// end to the last word's right end.
-    func stretches(of mark: Range<Int>) -> [(from: Double, to: Double, baseline: Double)] {
+    /// end to the last word's right end, and not under the punctuation that ends the mark.
+    public func stretches(of mark: Range<Int>) -> [(from: Double, to: Double, baseline: Double)] {
         var stretches: [(from: Double, to: Double, baseline: Double)] = []
         var row: Int?
-        for index in mark.clamped(to: 0..<words.count) {
+        let within = mark.clamped(to: 0..<words.count)
+        for index in within {
             let word = words[index]
+            let right = word.x + (index == within.upperBound - 1 ? word.bare : word.text.width)
             if word.row == row, let last = stretches.indices.last {
-                stretches[last].to = word.x + word.text.width
+                stretches[last].to = right
             } else {
-                stretches.append((word.x, word.x + word.text.width, word.baseline))
+                stretches.append((word.x, right, word.baseline))
                 row = word.row
             }
         }

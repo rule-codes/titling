@@ -48,4 +48,26 @@ import Testing
         #expect(Picture(passage, at: .init(marks: [0.5])).elements.count == 3 + 2 + 1)
         #expect(Picture(passage, at: .resting(1)).elements.count == 3 + 2 + 2)
     }
+
+    @Test func `a phrase without the punctuation that ends its last word in the text still has its span`() {
+        #expect(Titling.Passage.span(of: "b c", in: "a b c, d") == 1..<3)
+        #expect(Titling.Passage.span(of: "c d", in: "a b c d.") == 2..<4)
+        #expect(Titling.Passage.span(of: "b c", in: "a b, c") == nil)
+    }
+
+    @Test func `a mark's rule ends before the punctuation that ends the mark`() throws {
+        let passage = try Titling.Passage("AB CD, EF", marks: [0..<2], at: Picture.Plane.Point<2>([0, 100]), style: Self.style(measure: 3000))
+        let stretch = try #require(passage.stretches(of: 0..<2).first)
+        let comma = passage.words[1]
+        #expect(stretch.to == comma.x + (try Self.style(measure: 0).ink.text("CD").width))
+        #expect(stretch.to < comma.x + comma.text.width)
+    }
+
+    @Test func `no single word is left alone in a last row where the row above can spare one`() {
+        // Four words of 10 with a space of 2 in a measure of 40: three fit a row, and the fourth would stand alone.
+        #expect(Titling.Passage.rows([10, 10, 10, 10], space: 2, measure: 40) == [0..<2, 2..<4])
+        #expect(Titling.Passage.rows([10, 10, 10], space: 2, measure: 25) == [0..<2, 2..<3])
+        #expect(Titling.Passage.rows([10, 10, 10, 10, 10, 10], space: 2, measure: 40) == [0..<3, 3..<6])
+        #expect(Titling.Passage.rows([], space: 2, measure: 40) == [])
+    }
 }
