@@ -1,0 +1,51 @@
+import Picture
+import Testing
+
+@testable import Titling
+
+@Suite struct `Passage Tests` {
+    static func style(measure: Double) -> Titling.Passage.Style {
+        .init(
+            ink: .init(font: Fonts.sans, size: 100, color: .white),
+            second: Picture.Color(hex: 0xFF0000),
+            measure: measure,
+            leading: 1.5,
+            rule: Picture.Color(hex: 0x0000FF),
+            weight: 0.05,
+            drop: 0.1,
+            source: .init(font: Fonts.sans, size: 50, color: .white),
+            gap: 2
+        )
+    }
+
+    @Test func `a row breaks before a word that would end beyond the measure, and a line feed starts a row`() throws {
+        let wide = try Self.style(measure: 0).ink.text("AB").width
+        let style = Self.style(measure: 1.5 * wide)
+        let passage = try Titling.Passage("AB CD\nEF", at: Picture.Plane.Point<2>([40, 200]), style: style)
+        #expect(passage.words.map(\.row) == [0, 1, 2])
+        #expect(passage.words.allSatisfy { $0.x == 40 })
+        #expect(passage.words.map(\.baseline) == [200, 350, 500])
+        #expect(passage.last == 500)
+        #expect(passage.cite == 700)
+        let one = try Titling.Passage("AB CD", at: Picture.Plane.Point<2>([40, 200]), style: Self.style(measure: 3000))
+        #expect(one.words.map(\.row) == [0, 0])
+        #expect(one.words[1].x > 40 + wide)
+    }
+
+    @Test func `a phrase's span is its words in the text, and nil where they do not stand together`() {
+        #expect(Titling.Passage.span(of: "c d", in: "a b\nc d e") == 2..<4)
+        #expect(Titling.Passage.span(of: "a c", in: "a b c") == nil)
+        #expect(Titling.Passage.span(of: "", in: "a") == nil)
+    }
+
+    @Test func `a mark's rule is drawn by its share across its rows, and a hidden passage draws nothing`() throws {
+        let passage = try Titling.Passage("AB CD EF", marks: [1..<3], at: Picture.Plane.Point<2>([0, 100]), style: Self.style(measure: 1.5 * Self.style(measure: 0).ink.text("AB").width))
+        #expect(Picture(passage, at: .hidden) == .empty)
+        let stretches = passage.stretches(of: 1..<3)
+        #expect(stretches.count == 2)
+        #expect(stretches.map(\.baseline) == [250, 400])
+        #expect(Picture(passage, at: .init()).elements.count == 3)
+        #expect(Picture(passage, at: .init(marks: [0.5])).elements.count == 3 + 2 + 1)
+        #expect(Picture(passage, at: .resting(1)).elements.count == 3 + 2 + 2)
+    }
+}
