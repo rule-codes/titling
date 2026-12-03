@@ -104,11 +104,10 @@ extension Titling.Passage {
             x = (x > 0 ? x + space : 0) + widths[index]
         }
         if from < widths.count { rows.append(from..<widths.count) }
-        guard rows.count > 1 else { return rows }
+        guard rows.count > 1, let last = rows.indices.last else { return rows }
         func wide(_ row: Range<Int>) -> Double {
-            row.reduce(0) { $0 + widths[$1] } + space * Double(Swift.max(row.count - 1, 0))
+            row.reduce(0) { $0 + widths[$1] } + space * Double(row.dropFirst().count)
         }
-        let last = rows.count - 1
         while rows[last - 1].count > 2 {
             let (above, below) = (rows[last - 1], rows[last])
             guard below.count == 1 || wide(below) < orphan * wide(above) else { break }
