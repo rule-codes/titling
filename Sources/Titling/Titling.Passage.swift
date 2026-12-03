@@ -88,8 +88,9 @@ extension Titling.Passage {
     }
 
     /// Words of `widths` broken into rows within `measure`, `space` between two words of a row: a row breaks
-    /// before a word that would end beyond the measure. Where that leaves a single word alone in the last of
-    /// several rows, the word before it comes down to stand with it, if the row above has more than two.
+    /// before a word that would end beyond the measure. Where that leaves the last of several rows a single
+    /// word, or narrower than `orphan` of the row above it, words of the row above come down to stand with it:
+    /// as long as the row above keeps two words and stays the wider of the two.
     static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
         var rows: [Range<Int>] = []
         var from = 0
@@ -103,12 +104,23 @@ extension Titling.Passage {
             x = (x > 0 ? x + space : 0) + widths[index]
         }
         if from < widths.count { rows.append(from..<widths.count) }
-        if rows.count > 1, let last = rows.last, last.count == 1, rows[rows.count - 2].count > 2 {
-            rows[rows.count - 2] = rows[rows.count - 2].lowerBound..<(last.lowerBound - 1)
-            rows[rows.count - 1] = (last.lowerBound - 1)..<last.upperBound
+        guard rows.count > 1 else { return rows }
+        func wide(_ row: Range<Int>) -> Double {
+            row.reduce(0) { $0 + widths[$1] } + space * Double(Swift.max(row.count - 1, 0))
+        }
+        let last = rows.count - 1
+        while rows[last - 1].count > 2 {
+            let (above, below) = (rows[last - 1], rows[last])
+            guard below.count == 1 || wide(below) < orphan * wide(above) else { break }
+            let (shorter, longer) = (above.lowerBound..<(above.upperBound - 1), (below.lowerBound - 1)..<below.upperBound)
+            guard below.count == 1 || wide(longer) <= wide(shorter) else { break }
+            (rows[last - 1], rows[last]) = (shorter, longer)
         }
         return rows
     }
+
+    /// The share of the row above it under which a last row is an orphan: a word or two alone under a full row.
+    static let orphan = 1.0 / 3
 
     /// The words of `text` that `phrase` covers, counted as a passage counts them; nil where the phrase's
     /// words do not stand in the text in that order, one after another. The phrase's last word also stands
