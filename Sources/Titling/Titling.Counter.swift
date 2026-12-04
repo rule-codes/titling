@@ -48,6 +48,8 @@ extension Titling.Counter {
     func laid(_ reading: Swift.String) -> [(start: Double, figure: Figure)] {
         var laid: [(start: Double, figure: Figure)] = []
         var start = 0.0
+        // swift-linter:disable:next string utf8 scanning
+        // REASON: ISO/IEC 14496-22 (OpenType) 5.2.1, `cmap`: a font maps Unicode scalar values to glyphs, and each figure is keyed by its scalar.
         for scalar in reading.unicodeScalars {
             guard let figure = figures[scalar] else { continue }
             laid.append((start, figure))

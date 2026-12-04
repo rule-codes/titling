@@ -128,11 +128,11 @@ extension Titling.Passage {
         let all = text.split(whereSeparator: { $0 == " " || $0 == "\n" })
         let wanted = phrase.split(separator: " ")
         guard let end = wanted.last, all.count >= wanted.count else { return nil }
-        for start in 0...(all.count - wanted.count) where all[start..<start + wanted.count - 1].elementsEqual(wanted.dropLast()) {
+        let start = (0...(all.count - wanted.count)).first { start in
             let last = all[start + wanted.count - 1]
-            if last == end || bare(last) == end { return start..<start + wanted.count }
+            return all[start..<start + wanted.count - 1].elementsEqual(wanted.dropLast()) && (last == end || bare(last) == end)
         }
-        return nil
+        return start.map { $0..<$0 + wanted.count }
     }
 
     /// The stretches a mark's rule takes, one for each row its words stand in: from the first word's left
