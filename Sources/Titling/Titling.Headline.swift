@@ -66,10 +66,10 @@ extension Titling.Headline {
             let lift = ((1 - state.risen) - state.gone) * size * style.rise
             let (top, bottom) = style.slot.span(baseline: baselines[index], size: size)
             let slot = Picture.Plane.Rectangle(
-                llx: .init(place[0] - style.span / 2),
-                lly: .init(top),
-                urx: .init(place[0] + style.span / 2),
-                ury: .init(bottom)
+                llx: .quantized(place[0] - style.span / 2),
+                lly: .quantized(top),
+                urx: .quantized(place[0] + style.span / 2),
+                ury: .quantized(bottom)
             )
             let point = Picture.Plane.Point<2>([place[0] + lines[index].offset + state.drift, baselines[index] + lift])
             placements.append(Placement(text: texts[index], point: point, slot: Picture.Plane.Path(slot)))

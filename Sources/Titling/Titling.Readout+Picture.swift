@@ -38,8 +38,8 @@ extension Picture {
         let bar = style.bar
         let track = { (width: Double) in
             Picture.Plane.Path(
-                Picture.Plane.Rectangle(llx: .init(start), lly: .init(top + bar.top), urx: .init(start + width), ury: .init(top + bar.top + bar.height)),
-                radius: .init(bar.height / 2)
+                Picture.Plane.Rectangle(llx: .quantized(start), lly: .quantized(top + bar.top), urx: .quantized(start + width), ury: .quantized(top + bar.top + bar.height)),
+                radius: .quantized(bar.height / 2)
             )
         }
         content.elements.append(.fill(track(end - start), .solid(bar.track)))

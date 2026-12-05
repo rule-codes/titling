@@ -27,10 +27,10 @@ extension Picture {
                 let length = Swift.min(left, stretch.to - stretch.from)
                 let top = stretch.baseline + style.drop * size
                 let rule = Picture.Plane.Rectangle(
-                    llx: .init(stretch.from),
-                    lly: .init(top),
-                    urx: .init(stretch.from + length),
-                    ury: .init(top + style.weight * size)
+                    llx: .quantized(stretch.from),
+                    lly: .quantized(top),
+                    urx: .quantized(stretch.from + length),
+                    ury: .quantized(top + style.weight * size)
                 )
                 elements.append(.fill(Picture.Plane.Path(rule), .solid(style.rule)))
                 left -= length

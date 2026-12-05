@@ -36,10 +36,10 @@ extension Picture {
                 style.slot.map { $0.span(baseline: resting, size: style.ink.size) }
                 ?? (top: band, bottom: band + style.pitch)
             let slot = Picture.Plane.Rectangle(
-                llx: .init(left),
-                lly: .init(Swift.max(window.top, top)),
-                urx: .init(right),
-                ury: .init(Swift.min(window.bottom, bottom))
+                llx: .quantized(left),
+                lly: .quantized(Swift.max(window.top, top)),
+                urx: .quantized(right),
+                ury: .quantized(Swift.min(window.bottom, bottom))
             )
             elements.append(.group(Picture.Group(Picture(copies), clip: Picture.Clip(Picture.Plane.Path(slot)))))
         }

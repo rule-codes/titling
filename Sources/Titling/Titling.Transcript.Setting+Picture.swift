@@ -39,12 +39,12 @@ extension Picture {
             let cell = start + Double(Int(bitPattern: rows[place].standing(standing))) * advance
             let baseline = origin[1] + Double(place) * style.leading
             let body = Picture.Plane.Rectangle(
-                llx: .init(cell + caret.left),
-                lly: .init(baseline - caret.top),
-                urx: .init(cell + advance - caret.right),
-                ury: .init(baseline + caret.bottom)
+                llx: .quantized(cell + caret.left),
+                lly: .quantized(baseline - caret.top),
+                urx: .quantized(cell + advance - caret.right),
+                ury: .quantized(baseline + caret.bottom)
             )
-            let block: Picture = [.fill(Picture.Plane.Path(body, radius: .init(caret.radius)), .solid(caret.color.faded(by: Float(Swift.min(moment.caret, 1)))))]
+            let block: Picture = [.fill(Picture.Plane.Path(body, radius: .quantized(caret.radius)), .solid(caret.color.faded(by: Float(Swift.min(moment.caret, 1)))))]
             content.append(contentsOf: (caret.glow.map { $0.applied(to: block) } ?? block).elements)
         }
         let picture = Picture(content)

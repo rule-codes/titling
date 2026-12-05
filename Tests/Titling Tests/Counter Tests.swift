@@ -8,7 +8,7 @@ import Testing
 
     static func counter(
         _ characters: Swift.String = ":",
-        anchor: Horizontal.Alignment = .trailing,
+        anchor: Direction::Direction.Horizontal.Alignment = .trailing,
         figures: Typesetting.Figures = .cells(.init(punctuation: 0.5))
     ) throws -> Titling.Counter {
         try Titling.Counter(characters, at: Picture.Plane.Point<2>([300, 80]), anchor: anchor, style: .init(ink: ink, figures: figures))

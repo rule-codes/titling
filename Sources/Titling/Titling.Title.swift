@@ -12,7 +12,7 @@ extension Titling {
 
         /// A point of the line's baseline: its left end, its middle or its right end, as `anchor` says.
         public var place: Picture.Plane.Point<2>
-        public var anchor: Horizontal.Alignment
+        public var anchor: Direction::Direction.Horizontal.Alignment
         public let style: Style
 
         /// The whole line set in the style's font at its size, once, when the title is made.
@@ -29,7 +29,7 @@ extension Titling {
         public init(
             _ runs: [Swift.String],
             at place: Picture.Plane.Point<2>,
-            anchor: Horizontal.Alignment,
+            anchor: Direction::Direction.Horizontal.Alignment,
             style: Style
         ) throws(Typesetting.Error) {
             self.runs = runs

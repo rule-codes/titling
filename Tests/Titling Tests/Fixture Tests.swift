@@ -63,7 +63,7 @@ import Timeline
                 blur: (whole: 0.4, coming: 3),
                 blend: .multiply,
                 ascent: 0.95,
-                band: { top in .shape(Picture.Shape(Picture.Plane.Path(Picture.Plane.Rectangle(llx: 0, lly: .init(top - 30), urx: 1000, ury: 600)), fill: .init(.solid(.white)))) }
+                band: { top in .shape(Picture.Shape(Picture.Plane.Path(Picture.Plane.Rectangle(llx: 0, lly: .quantized(top - 30), urx: 1000, ury: 600)), fill: .init(.solid(.white)))) }
             )
         )
         drawn.append(("subtitle resting", Picture(subtitle, at: .resting(8))))

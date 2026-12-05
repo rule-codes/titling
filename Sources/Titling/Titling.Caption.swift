@@ -9,7 +9,7 @@ extension Titling {
         /// A point of the last row's baseline: the line's left end, its middle or its right end, as `anchor`
         /// says.
         public var place: Picture.Plane.Point<2>
-        public var anchor: Horizontal.Alignment
+        public var anchor: Direction::Direction.Horizontal.Alignment
         public let style: Style
         /// The line set as a transcript of one line, from the origin.
         let set: Transcript
@@ -18,7 +18,7 @@ extension Titling {
         public init(
             _ line: Transcript.Line,
             at place: Picture.Plane.Point<2>,
-            anchor: Horizontal.Alignment,
+            anchor: Direction::Direction.Horizontal.Alignment,
             style: Style
         ) throws(Typesetting.Error) {
             self.line = line
@@ -46,10 +46,10 @@ extension Titling.Caption {
         let rows = Double(Int(clamping: set.rows))
         let last = set.place[1] + Swift.max(rows - 1, 0) * style.transcript.leading
         return Picture.Plane.Rectangle(
-            llx: .init(set.place[0] - style.horizontal),
-            lly: .init(set.place[1] - style.ascent - style.vertical),
-            urx: .init(set.place[0] + set.width + style.horizontal),
-            ury: .init(last + style.descent + style.vertical)
+            llx: .quantized(set.place[0] - style.horizontal),
+            lly: .quantized(set.place[1] - style.ascent - style.vertical),
+            urx: .quantized(set.place[0] + set.width + style.horizontal),
+            ury: .quantized(last + style.descent + style.vertical)
         )
     }
 }

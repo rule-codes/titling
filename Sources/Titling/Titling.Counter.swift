@@ -12,7 +12,7 @@ extension Titling {
         public let characters: Swift.String
         /// A point of the baseline: the reading's left end, its middle or its right end, as `anchor` says.
         public var place: Picture.Plane.Point<2>
-        public var anchor: Horizontal.Alignment
+        public var anchor: Direction::Direction.Horizontal.Alignment
         public let style: Style
         /// Each character's outline about its own origin, y down, and its advance, by its code point.
         let figures: [Unicode.Scalar: Figure]
@@ -24,7 +24,7 @@ extension Titling {
         public init(
             _ characters: Swift.String = "",
             at place: Picture.Plane.Point<2>,
-            anchor: Horizontal.Alignment,
+            anchor: Direction::Direction.Horizontal.Alignment,
             style: Style
         ) throws(Typesetting.Error) {
             self.characters = characters

@@ -16,7 +16,7 @@ extension Titling {
         public let total: Cardinal
         /// A point of the plate's top edge: its left end, its middle or its right end, as `anchor` says.
         public var place: Picture.Plane.Point<2>
-        public var anchor: Horizontal.Alignment
+        public var anchor: Direction::Direction.Horizontal.Alignment
         public let style: Style
         /// The whole line, the count's place filled with zeros.
         let line: Typesetting.Text
@@ -33,7 +33,7 @@ extension Titling {
             of word: Swift.String,
             total: Cardinal,
             at place: Picture.Plane.Point<2>,
-            anchor: Horizontal.Alignment,
+            anchor: Direction::Direction.Horizontal.Alignment,
             style: Style
         ) throws(Typesetting.Error) {
             self.label = label
@@ -78,7 +78,7 @@ extension Titling.Readout {
         let wide = line.width + 2 * style.inset
         let left = place[0] - anchor.indent(of: 0, in: wide, direction: .leftToRight)
         let top = place[1]
-        return Picture.Plane.Rectangle(llx: .init(left), lly: .init(top), urx: .init(left + wide), ury: .init(top + style.height))
+        return Picture.Plane.Rectangle(llx: .quantized(left), lly: .quantized(top), urx: .quantized(left + wide), ury: .quantized(top + style.height))
     }
 
     /// Where the readout stands at a moment: grown about the plate's middle from `1 − grow` of its size by how
