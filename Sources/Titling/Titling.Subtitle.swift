@@ -66,12 +66,25 @@ extension Titling.Subtitle {
         words.map { $0.baseline - style.ascent * $0.size }.min()
     }
 
-    /// Words of `widths` broken into the fewest rows the measure allows, each row as near the mean width as
-    /// a break before a word makes it, `space` between two words of a row.
+    /// Words of `widths` broken into the fewest rows that each fit the measure, each row as near the mean width
+    /// as a break before a word makes it, `space` between two words of a row. A word wider than the measure
+    /// has a row of its own.
     static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
         guard !widths.isEmpty else { return [] }
         let total = widths.reduce(0, +) + space * Double(widths.dropFirst().count)
-        let count = Swift.min(widths.count, Swift.max(1, Int((total / measure).rounded(.up))))
+        var count = Swift.min(widths.count, Swift.max(1, Int((total / measure).rounded(.up))))
+        while true {
+            let rows = rows(widths, space: space, count: count)
+            let fits = rows.allSatisfy { row in row.count == 1 || widths[row].reduce(0, +) + space * Double(row.count - 1) <= measure }
+            if fits || count >= widths.count { return rows }
+            count += 1
+        }
+    }
+
+    /// Words of `widths` broken into at most `count` rows, each as near the mean width as a break before a word
+    /// makes it.
+    static func rows(_ widths: [Double], space: Double, count: Int) -> [Range<Int>] {
+        let total = widths.reduce(0, +) + space * Double(widths.dropFirst().count)
         let target = total / Double(count)
         var rows: [Range<Int>] = []
         var from = 0
