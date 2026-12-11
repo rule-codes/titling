@@ -1,8 +1,7 @@
 public import Picture
 
 extension Titling.Readout.Style {
-    /// The bar: its top below the plate's top, its height, and the colour of the track the share fills.
-    public struct Bar: Sendable, Hashable {
+    @frozen public struct Bar: Sendable, Hashable {
         public var top: Double
         public var height: Double
         public var track: Picture.Color

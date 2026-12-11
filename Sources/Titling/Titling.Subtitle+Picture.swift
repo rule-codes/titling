@@ -1,10 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A subtitle at a moment: its band, made from the highest point its words reach, in a layer of the
-    /// band's share while that is below 1; then each word with a share above a thousandth, filled in the ink's
-    /// colour at the style's opacity times its share, `rise × (1 − share)` of its size below its baseline,
-    /// blurred by `whole + coming × (1 − share)`, in a layer of the style's blend.
     public init(_ subtitle: Titling.Subtitle, at moment: Titling.Subtitle.Moment) {
         let style = subtitle.style
         var elements: [Picture.Element] = []

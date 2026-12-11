@@ -25,7 +25,6 @@ import Timeline
 
     static let glassy = Picture.Surface.glass(glass, thickness: 12, rim: 14, distance: 10)
 
-    /// The first pane anywhere in a picture, inside groups and layers.
     static func pane(in picture: Picture) -> Picture.Glass.Pane? {
         for element in picture.elements {
             switch element {
@@ -66,7 +65,7 @@ import Timeline
 
     @Test func `a share of a line's characters stands floor of the share times their count, and k over n stands k`() {
         let count = 49
-        (0...count).forEach { k in
+        for k in 0...count {
             #expect(Titling.standing(Double(k) / Double(count), of: Cardinal(UInt(count))) == Cardinal(UInt(k)))
         }
         for share in stride(from: 0.0001, to: 1, by: 0.0037) {

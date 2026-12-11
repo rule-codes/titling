@@ -1,24 +1,15 @@
 public import Picture
 
 extension Titling {
-    /// What is said, set low in the frame one line after another: each line in balanced rows within the
-    /// measure, centered across the subtitle's place, its last row's baseline through the place. A line takes
-    /// at most the style's `rows` rows: one that would take more is set smaller, a tenth at a time, down to
-    /// the style's `least` share of its ink's size. Every word is set once, when the subtitle is made, and is
-    /// inked in by its own share of the moment, so a word can show as it is said.
-    public struct Subtitle: Sendable {
-        /// The lines, each its words in order.
+    @frozen public struct Subtitle: Sendable {
         public let lines: [[Swift.String]]
 
-        /// The middle of each line's last baseline.
         public var place: Picture.Plane.Point<2>
 
         public let style: Style
 
-        /// Every word as it was set, line by line and row by row.
         public let words: [Word]
 
-        /// A subtitle, its lines set once: it fails as `Typesetting.Text` does for a word in the style's ink.
         public init(_ lines: [[Swift.String]], at place: Picture.Plane.Point<2>, style: Style) throws(Typesetting.Error) {
             self.lines = lines
             self.place = place
@@ -60,15 +51,10 @@ extension Titling {
 }
 
 extension Titling.Subtitle {
-    /// The highest point any word's ink may reach, its baseline less the style's `ascent` of its size; nil for
-    /// a subtitle of no words.
     public var top: Double? {
         words.map { $0.baseline - style.ascent * $0.size }.min()
     }
 
-    /// Words of `widths` broken into the fewest rows that each fit the measure, each row as near the mean width
-    /// as a break before a word makes it, `space` between two words of a row. A word wider than the measure
-    /// has a row of its own.
     static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
         guard !widths.isEmpty else { return [] }
         let total = widths.reduce(0, +) + space * Double(widths.dropFirst().count)
@@ -81,8 +67,6 @@ extension Titling.Subtitle {
         }
     }
 
-    /// Words of `widths` broken into at most `count` rows, each as near the mean width as a break before a word
-    /// makes it.
     static func rows(_ widths: [Double], space: Double, count: Int) -> [Range<Int>] {
         let total = widths.reduce(0, +) + space * Double(widths.dropFirst().count)
         let target = total / Double(count)

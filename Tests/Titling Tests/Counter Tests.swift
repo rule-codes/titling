@@ -14,7 +14,6 @@ import Testing
         try Titling.Counter(characters, at: Picture.Plane.Point<2>([300, 80]), anchor: anchor, style: .init(ink: ink, figures: figures))
     }
 
-    /// The outline `Typesetting.Text` sets a string in, each glyph turned y down and moved to its origin.
     static func set(_ string: Swift.String, figures: Typesetting.Figures) throws -> Picture.Plane.Path {
         let text = try Typesetting.Text(string, font: ink.font, size: ink.size, tracking: ink.tracking, figures: figures)
         return Picture.Plane.Path(

@@ -1,27 +1,15 @@
 public import Picture
 
 extension Titling {
-    /// Lines of a headline, set at the one size that fits the widest to a measure, centered as a block on a
-    /// point. Each line rises into place out of a slot that clips it, and leaves upward out of the same slot.
-    /// Inside an optional region the lines are inked in the style's second colour, so a headline can read
-    /// across a shape that passes behind it. The lines are set once, when the headline is made.
-    public struct Headline: Sendable {
+    @frozen public struct Headline: Sendable {
         public let lines: [Line]
-        /// The block's middle: across, the lines' center; down, midway between the first line's capitals'
-        /// top and the last line's baseline.
         public var place: Picture.Plane.Point<2>
-        /// Where the lines take the second ink, in the picture's space.
         public var region: Picture.Plane.Path?
         public let style: Style
-        /// The size the lines are set at: the size at which the widest is as wide as the measure, and at most
-        /// the ink's size.
         public let size: Double
-        /// The font's cap height at that size.
         let cap: Double
-        /// Each line set at that size.
         let texts: [Typesetting.Text]
 
-        /// A headline, its lines set once: it fails as `Typesetting.Text` does for its lines in the style's ink.
         public init(_ lines: [Line], at place: Picture.Plane.Point<2>, region: Picture.Plane.Path? = nil, style: Style) throws(Typesetting.Error) {
             self.lines = lines
             self.place = place
@@ -41,9 +29,6 @@ extension Titling {
 }
 
 extension Titling.Headline {
-    /// Each line's baseline when the block has opened by a share: the lines `pitch` sizes apart about the
-    /// center, the first line moved from where it stands alone, its capitals centered, to its place in the
-    /// block as the share goes from 0 to 1.
     func baselines(opened: Double) -> [Double] {
         let pitch = style.pitch * size
         let middle = place[1]
@@ -55,10 +40,6 @@ extension Titling.Headline {
         }
     }
 
-    /// Where the lines stand at a moment: each line that has a moment, has begun to rise and has not wholly
-    /// gone, as it was set, its baseline lowered by `(1 − risen) × rise` sizes and raised by `gone × rise`
-    /// sizes, moved across by its offset and its moment's drift, in its slot about the line's resting
-    /// baseline, in sizes, `span` wide about the center.
     public func placements(at moment: Moment) -> [Placement] {
         let baselines = baselines(opened: moment.opened)
         var placements: [Placement] = []

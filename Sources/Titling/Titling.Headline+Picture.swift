@@ -1,8 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A headline at a moment: each placed line in the ink, centered on its point, and again in the second ink
-    /// inside the region, both clipped to the line's slot.
     public init(_ headline: Titling.Headline, at moment: Titling.Headline.Moment) {
         let style = headline.style
         self.init(

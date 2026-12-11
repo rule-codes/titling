@@ -3,11 +3,9 @@ import Testing
 
 @testable import Titling
 
-/// Laws the README states of the components that no other test held.
 @Suite struct `Law Tests` {
     typealias Tests = `Graphics Tests`
 
-    /// Every shape anywhere in a picture, inside groups and layers.
     static func shapes(_ picture: Picture) -> [Picture.Shape] {
         picture.elements.flatMap { element -> [Picture.Shape] in
             switch element {
@@ -108,7 +106,7 @@ import Testing
         let subtitle = try Titling.Subtitle([["one", "two", "three", "four"], ["five"]], at: Picture.Plane.Point<2>([500, 900]), style: style)
         #expect(subtitle.words.map(\.line) == [0, 0, 0, 0, 1])
         #expect(subtitle.words.map(\.index) == [0, 1, 2, 3, 0])
-        try (0..<2).forEach { line in
+        for line in 0..<2 {
             let words = subtitle.words.filter { $0.line == line }
             #expect(words.map(\.baseline).max() == 900)
             for baseline in Set(words.map(\.baseline)) {

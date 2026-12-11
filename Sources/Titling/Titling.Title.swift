@@ -2,30 +2,19 @@ public import Picture
 import Standard_Library_Extensions
 
 extension Titling {
-    /// A line of type whose letters arrive one by one: each drops or rises into its place, shrinks or grows to
-    /// its size about its own middle and comes up from clear, and with a moment past 1 it overshoots and
-    /// settles back, as a spring does. The line is made of runs, set as one line so the spacing between them
-    /// is the font's, and each run takes its own look from the style.
-    public struct Title: Sendable {
-        /// The words of the runs, in order; run i takes the `i mod n`th of the style's n runs.
+    @frozen public struct Title: Sendable {
         public let runs: [Swift.String]
 
-        /// A point of the line's baseline: its left end, its middle or its right end, as `anchor` says.
         public var place: Picture.Plane.Point<2>
         public var anchor: Direction::Direction.Horizontal.Alignment
         public let style: Style
 
-        /// The whole line set in the style's font at its size, once, when the title is made.
         public let text: Typesetting.Text
 
-        /// The font's cap height at the size.
         let cap: Double
 
-        /// For each glyph of `text`, the style's run it takes its look from.
         let looks: [Int]
 
-        /// A title, its line set once: it fails as `Typesetting.Text` does for the joined runs in the style's font
-        /// at its size.
         public init(
             _ runs: [Swift.String],
             at place: Picture.Plane.Point<2>,
@@ -48,13 +37,6 @@ extension Titling {
 }
 
 extension Titling.Title {
-    /// The letters at a moment: each glyph of `text` that draws ink and has a moment above 0, with the
-    /// transform that puts it where it stands, its run's colour and its opacity. A glyph's moment e takes it
-    /// from `rise` sizes below its place (above for a negative rise) and `1 + grow` times its size about the
-    /// middle of its ink across and of its capitals down, to its place at e = 1, by `1 − e` of each; its
-    /// opacity is `fade × e`, at least the run's `floor` and at most 1. At e = 1 every letter stands where
-    /// the whole line placed at the title's place stands, and past 1 it goes beyond, the other way. The line
-    /// is not set again: this reads the text set when the title was made.
     public func letters(at moment: Moment) -> [Letter] {
         guard !style.runs.isEmpty else { return [] }
         let start = place[0] - anchor.indent(of: 0, in: text.width, direction: .leftToRight)

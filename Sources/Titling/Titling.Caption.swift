@@ -1,20 +1,13 @@
 public import Picture
 
 extension Titling {
-    /// One transcript line on a plate, standing at a place in the frame: its last baseline through the place,
-    /// which is the line's left end, its middle or its right end as `anchor` says, so a line low and centered
-    /// in the frame reads over whatever plays behind it. The line is set once, when the caption is made.
-    public struct Caption: Sendable {
+    @frozen public struct Caption: Sendable {
         public let line: Transcript.Line
-        /// A point of the last row's baseline: the line's left end, its middle or its right end, as `anchor`
-        /// says.
         public var place: Picture.Plane.Point<2>
         public var anchor: Direction::Direction.Horizontal.Alignment
         public let style: Style
-        /// The line set as a transcript of one line, from the origin.
         let set: Transcript
 
-        /// A caption, its line set once: it fails as `Transcript` does.
         public init(
             _ line: Transcript.Line,
             at place: Picture.Plane.Point<2>,
@@ -31,7 +24,6 @@ extension Titling {
 }
 
 extension Titling.Caption {
-    /// The line as a transcript of one line, its mark where the caption puts it.
     public var transcript: Titling.Transcript {
         var placed = set
         let rows = Double(Int(clamping: set.rows))
@@ -39,8 +31,6 @@ extension Titling.Caption {
         return placed
     }
 
-    /// The plate at rest: around the line with all its glyphs, from the style's ascent above the first
-    /// baseline to its descent below the last, padded by its insets.
     public var plate: Picture.Plane.Rectangle {
         let set = transcript
         let rows = Double(Int(clamping: set.rows))

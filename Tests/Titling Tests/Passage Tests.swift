@@ -64,7 +64,6 @@ import Testing
     }
 
     @Test func `no single word is left alone in a last row where the row above can spare one`() {
-        // Four words of 10 with a space of 2 in a measure of 40: three fit a row, and the fourth would stand alone.
         #expect(Titling.Passage.rows([10, 10, 10, 10], space: 2, measure: 40) == [0..<2, 2..<4])
         #expect(Titling.Passage.rows([10, 10, 10], space: 2, measure: 25) == [0..<2, 2..<3])
         #expect(Titling.Passage.rows([10, 10, 10, 10, 10, 10], space: 2, measure: 40) == [0..<3, 3..<6])
@@ -72,11 +71,8 @@ import Testing
     }
 
     @Test func `no two short words are left alone in a last row much narrower than the row above`() {
-        // Four words fill the first row and two short ones follow: the fourth comes down to stand with them.
         #expect(Titling.Passage.rows([14, 18, 30, 20, 8, 10], space: 2, measure: 90) == [0..<3, 3..<6])
-        // A last row of a third of the row above or more stays as it broke.
         #expect(Titling.Passage.rows([14, 18, 30, 20, 16, 14], space: 2, measure: 90) == [0..<4, 4..<6])
-        // Only the last two rows change, and the row above keeps two words.
         #expect(Titling.Passage.rows([40, 40, 40, 44, 4], space: 2, measure: 90) == [0..<2, 2..<4, 4..<5])
         #expect(Titling.Passage.rows([40, 40, 14, 18, 30, 20, 8, 10], space: 2, measure: 90) == [0..<2, 2..<5, 5..<8])
     }

@@ -1,11 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A marquee at a moment: each row that has a moment and has begun to rise, its words repeated a unit
-    /// apart from `offset(row:travel:)` left of the region's left edge until past its right edge, their
-    /// capitals centered in the row's band, lowered by `(1 − risen)` times the style's rise (a pitch without one)
-    /// and clipped inside the region to the row's slot about its resting baseline, or to its band without one,
-    /// so a row rises into its window.
     public init(_ marquee: Titling.Marquee, at moment: Titling.Marquee.Moment) {
         let style = marquee.style
         let region = marquee.frame

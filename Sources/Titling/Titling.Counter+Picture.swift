@@ -1,8 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A counter at a moment: its reading filled in its ink, each character where the counter lays it, its
-    /// start where `start(of:)` puts it on the baseline through `place`, faded by `shown`.
     public init(_ counter: Titling.Counter, at moment: Titling.Counter.Moment) {
         guard moment.shown > 0, !moment.reading.isEmpty else {
             self = .empty

@@ -1,9 +1,6 @@
 import Picture
 
 extension Picture {
-    /// One set line from the start of its first baseline: the mark, the standing glyphs of each row, and the
-    /// caret in the cell after the last of them, all faded by how much of the line shows. A row's standing
-    /// glyphs are the first of those it was set with.
     init(
         _ setting: Titling.Transcript.Setting,
         of mark: Titling.Transcript.Line.Mark,

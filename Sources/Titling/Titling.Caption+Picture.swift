@@ -1,8 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A caption at a moment: its plate, sized for the whole line however much of it is typed, and the line
-    /// on it; both stand `(1 − risen) × rise` below their place and are faded by how much shows.
     public init(_ caption: Titling.Caption, at moment: Titling.Caption.Moment) {
         guard moment.shown > 0 else {
             self = .empty

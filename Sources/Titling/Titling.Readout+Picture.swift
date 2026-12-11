@@ -2,13 +2,6 @@ public import Picture
 import Standard_Library_Extensions
 
 extension Picture {
-    /// A readout at a moment.
-    ///
-    /// The line is set once in tabular figures, so the count's digits take one advance each and the count,
-    /// the word and the total stand where the line puts them whatever the count reads. The plate is the
-    /// line's width and its insets wide; over its surface go its edge and any flash in the lit accent, the label
-    /// and the total in the ink, the bar's track, and the moment's count and the filled bar in the accent,
-    /// glowing. The whole stands where `transform(at:)` puts it, growing in about the plate's middle, and fades in `fade` times faster than it grows, times its light.
     public init(_ readout: Titling.Readout, at moment: Titling.Readout.Moment) {
         guard moment.shown > 0, moment.light > 0 else {
             self = .empty

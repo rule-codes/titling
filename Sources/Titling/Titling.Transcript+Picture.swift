@@ -1,8 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A transcript at a moment: each line that has a moment, its first baseline the place's lowered by the
-    /// leading once for every row of the lines before it, from the lines set when the transcript was made.
     public init(_ transcript: Titling.Transcript, at moment: Titling.Transcript.Moment) {
         var elements: [Picture.Element] = []
         for (((line, setting), baseline), state) in zip(zip(zip(transcript.lines, transcript.settings), transcript.baselines), moment.lines) {

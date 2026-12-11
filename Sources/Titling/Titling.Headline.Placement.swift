@@ -1,9 +1,7 @@
 public import Picture
 
 extension Titling.Headline {
-    /// Where a line stands at an instant: its text at the fitted size, the middle of its baseline, and the
-    /// slot that clips it.
-    public struct Placement: Sendable, Hashable {
+    @frozen public struct Placement: Sendable, Hashable {
         public var text: Typesetting.Text
         public var point: Picture.Plane.Point<2>
         public var slot: Picture.Plane.Path

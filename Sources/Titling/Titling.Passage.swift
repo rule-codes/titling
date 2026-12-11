@@ -1,31 +1,21 @@
 public import Picture
 
 extension Titling {
-    /// Prose set ragged right within a measure, from the left end of its first baseline: a row breaks before
-    /// a word that would end beyond the measure, and a line feed starts a new row. Some runs of its words are
-    /// marks: a mark's words take the style's second colour and a rule is drawn under them from left to right,
-    /// by the mark's share of the moment. A source may stand under the last row. Every word is set once, when
-    /// the passage is made.
-    public struct Passage: Sendable {
+    @frozen public struct Passage: Sendable {
         public let text: Swift.String
 
-        /// The runs of words that are marked, each a range of the words counted from zero.
         public let marks: [Range<Int>]
 
         public let source: Swift.String?
 
-        /// The left end of the first row's baseline.
         public var place: Picture.Plane.Point<2>
 
         public let style: Style
 
-        /// Every word as it was set, row by row.
         public let words: [Word]
 
-        /// The source as it was set.
         let cited: Typesetting.Text?
 
-        /// A passage, its words set once: it fails as `Typesetting.Text` does for a word in the style's ink.
         public init(
             _ text: Swift.String,
             marks: [Range<Int>] = [],
@@ -70,27 +60,20 @@ extension Titling {
 }
 
 extension Titling.Passage {
-    /// The baseline of the last row; the place's for a passage of no words.
     public var last: Double {
         words.last?.baseline ?? place[1]
     }
 
-    /// The baseline of the source: the style's `gap` of the ink's size below the last row.
     public var cite: Double {
         last + style.gap * style.ink.size
     }
 
-    /// `word` without the punctuation that ends it.
     static func bare(_ word: Substring) -> Substring {
         var word = word
         while let last = word.last, last.isPunctuation { word = word.dropLast() }
         return word
     }
 
-    /// Words of `widths` broken into rows within `measure`, `space` between two words of a row: a row breaks
-    /// before a word that would end beyond the measure. Where that leaves the last of several rows a single
-    /// word, or narrower than `orphan` of the row above it, words of the row above come down to stand with it:
-    /// as long as the row above keeps two words and stays the wider of the two.
     static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
         var rows: [Range<Int>] = []
         var from = 0
@@ -118,12 +101,8 @@ extension Titling.Passage {
         return rows
     }
 
-    /// The share of the row above it under which a last row is an orphan: a word or two alone under a full row.
     static let orphan = 1.0 / 3
 
-    /// The words of `text` that `phrase` covers, counted as a passage counts them; nil where the phrase's
-    /// words do not stand in the text in that order, one after another. The phrase's last word also stands
-    /// where the text's word ends in punctuation the phrase leaves out.
     public static func span(of phrase: Swift.String, in text: Swift.String) -> Range<Int>? {
         let all = text.split(whereSeparator: { $0 == " " || $0 == "\n" })
         let wanted = phrase.split(separator: " ")
@@ -135,8 +114,6 @@ extension Titling.Passage {
         return start.map { $0..<$0 + wanted.count }
     }
 
-    /// The stretches a mark's rule takes, one for each row its words stand in: from the first word's left
-    /// end to the last word's right end, and not under the punctuation that ends the mark.
     public func stretches(of mark: Range<Int>) -> [(from: Double, to: Double, baseline: Double)] {
         var stretches: [(from: Double, to: Double, baseline: Double)] = []
         var row: Int?

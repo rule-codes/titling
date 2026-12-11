@@ -1,10 +1,6 @@
 public import Picture
 
 extension Picture {
-    /// A passage at a moment: every word in the ink's colour; over each word of a mark the same word in the
-    /// second colour at the mark's share; under each mark its rule, drawn from the left by the share of the
-    /// mark's whole length, row after row; and the source at its share. All of it is in one layer of how much
-    /// of the passage shows while that is below 1.
     public init(_ passage: Titling.Passage, at moment: Titling.Passage.Moment) {
         guard moment.shown > 0.001 else {
             self = .empty

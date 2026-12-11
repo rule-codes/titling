@@ -5,9 +5,6 @@ import Timeline
 
 @testable import Titling
 
-/// Each component drawn at a few moments in the in-memory fonts, held to a digest of the picture's canonical
-/// bytes recorded from the drawing before the components were reworked: `Picture.digest` of Picture Test Support,
-/// FNV-1a of `Picture.Coder`'s bytes.
 @Suite struct `Fixture Tests` {
     static let sans = Fonts.sans
     static let mono = Fonts.mono

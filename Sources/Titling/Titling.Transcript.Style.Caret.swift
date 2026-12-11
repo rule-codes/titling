@@ -1,9 +1,7 @@
 public import Picture
 
 extension Titling.Transcript.Style {
-    /// The block caret: a rectangle in the cell after the last standing character, `left` and `right` in from
-    /// the cell's sides, from `top` above the baseline to `bottom` below it, with round corners, glowing.
-    public struct Caret: Sendable, Hashable {
+    @frozen public struct Caret: Sendable, Hashable {
         public var color: Picture.Color
         public var left: Double
         public var right: Double
@@ -11,7 +9,6 @@ extension Titling.Transcript.Style {
         public var bottom: Double
         public var radius: Double
 
-        /// The caret's glow; nil for none.
         public var glow: Picture.Glow?
 
         public init(
