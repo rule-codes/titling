@@ -104,14 +104,29 @@ extension Titling.Passage {
     static let orphan = 1.0 / 3
 
     public static func span(of phrase: Swift.String, in text: Swift.String) -> Range<Int>? {
-        let all = text.split(whereSeparator: { $0 == " " || $0 == "\n" })
-        let wanted = phrase.split(separator: " ")
-        guard let end = wanted.last, all.count >= wanted.count else { return nil }
-        let start = (0...(all.count - wanted.count)).first { start in
-            let last = all[start + wanted.count - 1]
-            return all[start..<start + wanted.count - 1].elementsEqual(wanted.dropLast()) && (last == end || bare(last) == end)
+        var length = 0
+        var counting = Words(phrase[...], lines: false)
+        while counting.next() != nil { length += 1 }
+        guard length > 0 else { return nil }
+        var starts = Words(text[...], lines: true)
+        var start = 0
+        while true {
+            var candidates = starts
+            var wanted = Words(phrase[...], lines: false)
+            var place = 0
+            var matched = true
+            while let want = wanted.next() {
+                guard let word = candidates.next() else { return nil }
+                place += 1
+                guard place == length ? word == want || bare(word) == want : word == want else {
+                    matched = false
+                    break
+                }
+            }
+            if matched { return start..<start + length }
+            guard starts.next() != nil else { return nil }
+            start += 1
         }
-        return start.map { $0..<$0 + wanted.count }
     }
 
     public func stretches(of mark: Range<Int>) -> [(from: Double, to: Double, baseline: Double)] {
