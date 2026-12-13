@@ -23,7 +23,7 @@ import Timeline
         frost: 4
     )
 
-    static let glassy = Picture.Surface.glass(glass, thickness: 12, rim: 14, distance: 10)
+    static let glassy = Picture.Surface.glass(glass, thickness: 12, boundary: 14, distance: 10)
 
     static func pane(in picture: Picture) -> Picture.Glass.Pane? {
         for element in picture.elements {
