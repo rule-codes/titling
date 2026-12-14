@@ -17,7 +17,8 @@ extension Titling.Transcript {
 
 extension Titling.Transcript.Row {
     public func standing(_ count: Cardinal) -> Cardinal {
-        Cardinal(UInt((Int(bitPattern: count) - start).clamped(to: 0...paths.count)))
+        let count = Int(bitPattern: count)
+        return Cardinal(UInt((count - start).clamped(to: 0...paths.count)))
     }
 
     public func path(standing count: Cardinal) -> Picture.Plane.Path {

@@ -61,7 +61,7 @@ extension Titling.Subtitle {
         var count = Swift.min(widths.count, Swift.max(1, Int((total / measure).rounded(.up))))
         while true {
             let rows = rows(widths, space: space, count: count)
-            let fits = rows.allSatisfy { row in row.count == 1 || widths[row].reduce(0, +) + space * Double(row.count - 1) <= measure }
+            let fits = rows.allSatisfy { row in row.count == 1 || widths[row].reduce(0, +) + space * Double(row.dropFirst().count) <= measure }
             if fits || count >= widths.count { return rows }
             count += 1
         }
