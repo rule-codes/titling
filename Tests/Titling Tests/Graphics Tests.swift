@@ -6,7 +6,7 @@ import Timeline
 @testable import Titling
 
 @Suite struct `Graphics Tests` {
-    static func transcript(_ font: ISO.`14496`.`22`.FontFile, columns: Cardinal? = nil) -> Titling.Transcript.Style {
+    static func transcript(_ font: ISO.`1449622`.FontFile, columns: Cardinal? = nil) -> Titling.Transcript.Style {
         Titling.Transcript.Style(
             typed: Picture.Ink(font, 20),
             said: Picture.Ink(font, 20, Picture.Color(gray: 0.8)),
@@ -37,7 +37,7 @@ import Timeline
         return nil
     }
 
-    static func readout(_ font: ISO.`14496`.`22`.FontFile, surface: Picture.Surface = .fill(.black)) throws -> Titling.Readout {
+    static func readout(_ font: ISO.`1449622`.FontFile, surface: Picture.Surface = .fill(.black)) throws -> Titling.Readout {
         try Titling.Readout(
             "FRAME",
             of: "/ ",
