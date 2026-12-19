@@ -221,11 +221,15 @@ import Timeline
         #expect(Swift.abs(still[0] - middle[0]) < 1e-9 && Swift.abs(still[1] - middle[1]) < 1e-9)
     }
 
-    @Test func `a readout's accent mixes its colours by heat, as written, then toward its finish`() throws {
+    @Test func `a readout's accent mixes its colours by heat in Oklab, then toward its finish`() throws {
         let style = try Self.readout(Fonts.sans).style
-        #expect(style.lit(heat: 0, finished: 0) == .white)
-        #expect(style.lit(heat: 1, finished: 0) == Picture.Color(hex: 0xFF0000))
-        #expect(style.lit(heat: 0.5, finished: 0) == Picture.Color.white.interpolated(inSRGBTo: Picture.Color(hex: 0xFF0000), at: 0.5))
+        let near = { (first: Picture.Color, second: Picture.Color) in
+            Swift.abs(first.red - second.red) < 1e-4 && Swift.abs(first.green - second.green) < 1e-4
+                && Swift.abs(first.blue - second.blue) < 1e-4
+        }
+        #expect(near(style.lit(heat: 0, finished: 0), .white))
+        #expect(near(style.lit(heat: 1, finished: 0), Picture.Color(hex: 0xFF0000)))
+        #expect(style.lit(heat: 0.5, finished: 0) == Picture.Color.white.interpolated(inOklabTo: Picture.Color(hex: 0xFF0000), at: 0.5))
         #expect(style.lit(heat: 0.5, finished: 1) == Picture.Color(hex: 0x0000FF))
     }
 

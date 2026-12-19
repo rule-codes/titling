@@ -148,8 +148,8 @@ import Timeline
         "headline leaving": 3_283_536_709_484_178_178,
         "title resting": 16_578_045_973_585_028_761,
         "title entering": 4_792_069_406_912_356_362,
-        "readout resting": 18_049_552_745_899_734_824,
-        "readout hot": 13_638_266_367_398_673_879,
+        "readout resting": 1_943_503_315_988_457_650,
+        "readout hot": 11_061_539_088_312_421_623,
         "marquee travelling": 8_297_276_169_923_321_202,
         "marquee rising": 33_508_320_786_370_958,
     ]
