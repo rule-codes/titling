@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Marquee: Sendable {
+    @frozen public struct Marquee {
         public let lines: [Swift.String]
         public var frame: Picture.Plane.Rectangle
         public let style: Style

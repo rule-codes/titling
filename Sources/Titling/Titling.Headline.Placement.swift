@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Headline {
-    @frozen public struct Placement: Sendable, Hashable {
+    @frozen public struct Placement: Hashable {
         public var text: Typesetting.Text
         public var point: Picture.Plane.Point<2>
         public var slot: Picture.Plane.Path

@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Headline {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var ink: Picture.Ink
 
         public var second: Picture.Color

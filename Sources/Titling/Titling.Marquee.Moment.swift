@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Marquee {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var travel: Double
         public var rows: [Double]
 

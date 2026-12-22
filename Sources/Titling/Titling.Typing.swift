@@ -2,7 +2,7 @@ public import Picture
 public import Timeline
 
 extension Titling {
-    @frozen public struct Typing: Sendable, Hashable {
+    @frozen public struct Typing: Hashable {
         public let series: Timeline.Series
 
         public init(_ count: Cardinal, from start: Rational, to end: Rational, weights: some Swift.Sequence<Rational>) {

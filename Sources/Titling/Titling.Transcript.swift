@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Transcript: Sendable {
+    @frozen public struct Transcript {
         public let lines: [Line]
         public var place: Picture.Plane.Point<2>
         public let style: Style
@@ -28,11 +28,11 @@ extension Titling.Transcript {
     }
 
     public var width: Double {
-        Double(settings.map(\.columns).max() ?? 0) * advance
+        Double(settings.reduce(0) { Swift.max($0, $1.columns) }) * advance
     }
 
     var baselines: [Double] {
-        let before = settings.reduce(into: [0]) { rows, setting in rows.append((rows.last ?? 0) + setting.rows.count) }
+        let before = settings.reduce(into: [0]) { rows, setting in rows.append(rows[rows.endIndex - 1] + setting.rows.count) }
         return before.dropLast().map { place[1] + Double($0) * style.leading }
     }
 }

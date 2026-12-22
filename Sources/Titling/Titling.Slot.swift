@@ -1,5 +1,5 @@
 extension Titling {
-    @frozen public struct Slot: Sendable, Hashable {
+    @frozen public struct Slot: Hashable {
         public var above: Double
 
         public var below: Double

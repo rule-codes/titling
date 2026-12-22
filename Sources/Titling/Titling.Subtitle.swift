@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Subtitle: Sendable {
+    @frozen public struct Subtitle {
         public let lines: [[Swift.String]]
 
         public var place: Picture.Plane.Point<2>
@@ -32,11 +32,10 @@ extension Titling {
                     size *= 0.9
                 }
                 var index = 0
-                let last = rows.indices.last ?? 0
                 for (row, span) in rows.enumerated() {
                     let text = try style.ink.text(said[span].joined(separator: " "), size: size)
                     let left = place[0] - text.width / 2
-                    let baseline = place[1] - Double(last - row) * size * style.leading
+                    let baseline = place[1] - Double(rows.dropFirst(row + 1).count) * size * style.leading
                     for position in span {
                         let word = try style.ink.text(said[position], size: size)
                         let through = try style.ink.text(said[span.lowerBound...position].joined(separator: " "), size: size)

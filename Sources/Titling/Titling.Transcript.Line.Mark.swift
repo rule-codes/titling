@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Transcript.Line {
-    @frozen public enum Mark: Sendable, Hashable {
+    @frozen public enum Mark: Hashable {
         case prompt(Swift.String)
 
         case label(Swift.String, Picture.Color)

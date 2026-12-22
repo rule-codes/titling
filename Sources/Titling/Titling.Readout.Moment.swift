@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Readout {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var count: Cardinal
 
         public var shown: Double

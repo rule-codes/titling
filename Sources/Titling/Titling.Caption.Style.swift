@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Caption {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var transcript: Titling.Transcript.Style
 
         public var plate: Picture.Plate

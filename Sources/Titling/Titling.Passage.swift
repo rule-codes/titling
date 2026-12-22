@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Passage: Sendable {
+    @frozen public struct Passage {
         public let text: Swift.String
 
         public let marks: [Range<Int>]
@@ -105,14 +105,14 @@ extension Titling.Passage {
 
     public static func span(of phrase: Swift.String, in text: Swift.String) -> Range<Int>? {
         var length = 0
-        var counting = Words(phrase[...], lines: false)
+        var counting = Words(Substring(phrase), lines: false)
         while counting.next() != nil { length += 1 }
         guard length > 0 else { return nil }
-        var starts = Words(text[...], lines: true)
+        var starts = Words(Substring(text), lines: true)
         var start = 0
         while true {
             var candidates = starts
-            var wanted = Words(phrase[...], lines: false)
+            var wanted = Words(Substring(phrase), lines: false)
             var place = 0
             var matched = true
             while let want = wanted.next() {

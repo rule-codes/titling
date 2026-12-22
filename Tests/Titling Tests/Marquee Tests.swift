@@ -96,4 +96,8 @@ import Testing
         #expect(started.offset(row: 0, travel: 10) == (try Self.marquee(Fonts.sans).offset(row: 0, travel: 10)))
         #expect(started.offset(row: 3, travel: 10) == (started.offset(row: 1, travel: 10)))
     }
+
+    @Test func `a marquee at rest has every row up and has not travelled`() {
+        #expect(Titling.Marquee.Moment.resting(3) == .init(travel: 0, rows: [1, 1, 1]))
+    }
 }

@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Headline {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var lines: [Line.Moment]
         public var opened: Double
 

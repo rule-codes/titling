@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Headline: Sendable {
+    @frozen public struct Headline {
         public let lines: [Line]
         public var place: Picture.Plane.Point<2>
         public var region: Picture.Plane.Path?
@@ -32,7 +32,7 @@ extension Titling.Headline {
     func baselines(opened: Double) -> [Double] {
         let pitch = style.pitch * size
         let middle = place[1]
-        let first = middle + (cap - pitch * Double(lines.indices.last ?? 0)) / 2
+        let first = middle + (cap - pitch * Double(lines.dropFirst().count)) / 2
         let alone = middle + cap / 2
         return lines.indices.map { index in
             let baseline = first + Double(index) * pitch

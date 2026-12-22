@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Title.Style {
-    @frozen public struct Run: Sendable, Hashable {
+    @frozen public struct Run: Hashable {
         public var color: Picture.Color?
         public var rise: Double
         public var grow: Double

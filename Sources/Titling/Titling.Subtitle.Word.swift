@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Subtitle {
-    @frozen public struct Word: Sendable {
+    @frozen public struct Word {
         public let text: Typesetting.Text
         public let x: Double
         public let baseline: Double
@@ -10,3 +10,6 @@ extension Titling.Subtitle {
         public let index: Int
     }
 }
+
+extension Titling.Subtitle.Word: Swift.Equatable {}
+extension Titling.Subtitle.Word: Swift.Hashable {}

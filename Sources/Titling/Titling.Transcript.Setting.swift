@@ -33,6 +33,6 @@ extension Titling.Transcript.Setting {
             rows.append(Titling.Transcript.Row(start: Cardinal(UInt(start)), text: try ink.text(words)))
         }
         self.rows = rows
-        self.columns = lead + (rows.map(\.paths.count).max() ?? 0)
+        self.columns = lead + rows.reduce(0) { Swift.max($0, $1.paths.count) }
     }
 }

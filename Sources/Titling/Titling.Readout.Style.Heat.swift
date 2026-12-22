@@ -1,5 +1,5 @@
 extension Titling.Readout.Style {
-    @frozen public struct Heat: Sendable, Hashable {
+    @frozen public struct Heat: Hashable {
         public var edge: Double
         public var glow: Double
 

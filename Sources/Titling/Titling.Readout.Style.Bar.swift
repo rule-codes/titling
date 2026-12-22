@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Readout.Style {
-    @frozen public struct Bar: Sendable, Hashable {
+    @frozen public struct Bar: Hashable {
         public var top: Double
         public var height: Double
         public var track: Picture.Color

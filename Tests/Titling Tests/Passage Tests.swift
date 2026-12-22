@@ -76,4 +76,13 @@ import Testing
         #expect(Titling.Passage.rows([40, 40, 40, 44, 4], space: 2, measure: 90) == [0..<2, 2..<4, 4..<5])
         #expect(Titling.Passage.rows([40, 40, 14, 18, 30, 20, 8, 10], space: 2, measure: 90) == [0..<2, 2..<5, 5..<8])
     }
+
+    @Test func `a source is cited below the passage, and a passage of no words ends at its place`() throws {
+        let place = Picture.Plane.Point<2>([40, 200])
+        let style = Self.style(measure: 3000)
+        let bare = try Titling.Passage("AB", at: place, style: style)
+        let cited = try Titling.Passage("AB", source: "CD", at: place, style: style)
+        #expect(Picture(cited, at: .resting(0)).elements.count == Picture(bare, at: .resting(0)).elements.count + 1)
+        #expect(try Titling.Passage("", at: place, style: style).last == 200)
+    }
 }

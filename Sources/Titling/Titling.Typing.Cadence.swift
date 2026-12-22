@@ -2,7 +2,7 @@ public import Picture
 import Timeline
 
 extension Titling.Typing {
-    @frozen public struct Cadence: Sendable, Hashable {
+    @frozen public struct Cadence: Hashable {
         public var spread: Rational
 
         public var word: Rational
@@ -26,7 +26,7 @@ extension Titling.Typing.Cadence {
                 space: try Rational(numerator: 7, denominator: 10)
             )
         } catch {
-            preconditionFailure("a hand's cadence is three shares")
+            preconditionFailure()
         }
     }()
 }

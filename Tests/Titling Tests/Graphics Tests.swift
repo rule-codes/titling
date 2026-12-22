@@ -326,4 +326,25 @@ import Timeline
         #expect(drifting.map(\.slot) == still.map(\.slot))
         #expect(Picture(headline, at: .init([.init(risen: 1, drift: 0), .resting])) == Picture(headline, at: .resting(2)))
     }
+
+    @Test func `a readout and a caret without a glow are drawn with fewer elements`() throws {
+        let glowing = try Self.readout(Fonts.sans)
+        var style = glowing.style
+        style.glow = nil
+        let plain = try Titling.Readout("FRAME", of: "/ ", total: 1650, at: Picture.Plane.Point<2>([400, 20]), anchor: .trailing, style: style)
+        let count = { (readout: Titling.Readout) -> Int in
+            guard case .group(let placed) = Picture(readout, at: .resting(66)).elements.first else { return 0 }
+            return placed.content.elements.count
+        }
+        #expect(count(plain) < count(glowing))
+
+        var typed = Self.transcript(Fonts.mono)
+        let drawn = { (style: Titling.Transcript.Style) throws -> Int in
+            let transcript = try Titling.Transcript([.init(.plain, "done")], at: Picture.Plane.Point<2>([10, 40]), style: style)
+            return Picture(transcript, at: .init([.init(typed: 1, caret: 1)])).elements.count
+        }
+        let lit = try drawn(typed)
+        typed.caret.glow = nil
+        #expect(try drawn(typed) < lit)
+    }
 }

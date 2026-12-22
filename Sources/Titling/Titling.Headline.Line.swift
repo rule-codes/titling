@@ -1,5 +1,5 @@
 extension Titling.Headline {
-    @frozen public struct Line: Sendable, Hashable {
+    @frozen public struct Line: Hashable {
         public var text: Swift.String
         public var offset: Double
 

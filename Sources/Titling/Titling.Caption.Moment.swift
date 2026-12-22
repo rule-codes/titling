@@ -1,5 +1,5 @@
 extension Titling.Caption {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var shown: Double
         public var risen: Double
         public var line: Titling.Transcript.Line.Moment

@@ -2,7 +2,7 @@ public import Picture
 import Standard_Library_Extensions
 
 extension Titling.Readout {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var ink: Picture.Ink
 
         public var accent: [Picture.Color]

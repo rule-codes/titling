@@ -1,5 +1,5 @@
 extension Titling.Counter {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var reading: Swift.String
 
         public var shown: Double

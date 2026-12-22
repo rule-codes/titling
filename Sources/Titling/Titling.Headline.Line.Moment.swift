@@ -1,5 +1,5 @@
 extension Titling.Headline.Line {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var risen: Double
         public var gone: Double
         public var drift: Double

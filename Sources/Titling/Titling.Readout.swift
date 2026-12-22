@@ -2,7 +2,7 @@ import Formatter
 public import Picture
 
 extension Titling {
-    @frozen public struct Readout: Sendable {
+    @frozen public struct Readout {
         public let label: Swift.String
         public let word: Swift.String
         public let total: Cardinal

@@ -2,7 +2,7 @@ public import Picture
 import Standard_Library_Extensions
 
 extension Titling {
-    @frozen public struct Title: Sendable {
+    @frozen public struct Title {
         public let runs: [Swift.String]
 
         public var place: Picture.Plane.Point<2>
@@ -44,7 +44,7 @@ extension Titling.Title {
         var letters: [Letter] = []
         for (position, (glyph, entered)) in zip(text.glyphs, moment.letters).enumerated() where entered > 0 {
             guard let box = glyph.path.boundingBox else { continue }
-            let look = style.runs[position < looks.count ? looks[position] : (looks.last ?? 0)]
+            let look = style.runs[looks.isEmpty ? 0 : looks[Swift.min(position, looks.endIndex - 1)]]
             let middle = (x: (box.llx.underlying + box.urx.underlying) / 2, y: -cap / 2)
             let due = 1 - entered
             let transform = Picture.Transform.translation(x: start + middle.x, y: baseline + middle.y + due * look.rise * style.ink.size)

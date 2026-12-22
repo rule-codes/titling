@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Caption: Sendable {
+    @frozen public struct Caption {
         public let line: Transcript.Line
         public var place: Picture.Plane.Point<2>
         public var anchor: Direction::Direction.Horizontal.Alignment

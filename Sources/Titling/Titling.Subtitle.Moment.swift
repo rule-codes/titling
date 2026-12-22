@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Subtitle {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var words: [Double]
 
         public var band: Double

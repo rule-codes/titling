@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Title {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var letters: [Double]
 
         public init(_ letters: [Double]) {

@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Transcript {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var lines: [Line.Moment]
 
         public init(_ lines: [Line.Moment]) {

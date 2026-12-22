@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Transcript {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var typed: Picture.Ink
 
         public var said: Picture.Ink

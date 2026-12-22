@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling {
-    @frozen public struct Counter: Sendable {
+    @frozen public struct Counter {
         public let characters: Swift.String
         public var place: Picture.Plane.Point<2>
         public var anchor: Direction::Direction.Horizontal.Alignment

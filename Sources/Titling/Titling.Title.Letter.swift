@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Title {
-    @frozen public struct Letter: Sendable, Hashable {
+    @frozen public struct Letter: Hashable {
         public var glyph: Typesetting.Glyph
         public var transform: Picture.Transform
         public var color: Picture.Color

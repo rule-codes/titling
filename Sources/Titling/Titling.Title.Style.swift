@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Title {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var ink: Picture.Ink
 
         public var runs: [Run]

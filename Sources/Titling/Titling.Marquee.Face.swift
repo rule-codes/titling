@@ -1,5 +1,5 @@
 extension Titling.Marquee {
-    @frozen public enum Face: Sendable, Hashable {
+    @frozen public enum Face: Hashable {
         case filled
         case outlined(Double)
     }

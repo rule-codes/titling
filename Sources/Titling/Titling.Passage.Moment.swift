@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Passage {
-    @frozen public struct Moment: Sendable, Hashable {
+    @frozen public struct Moment: Hashable {
         public var shown: Double
 
         public var marks: [Double]

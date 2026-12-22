@@ -85,4 +85,15 @@ import Testing
             )
         }
     }
+
+    @Test func `a resting letter's outline stands on the line at the height of a capital`() throws {
+        let title = try Self.title(Fonts.sans)
+        let cap = try Typesetting.Metrics(font: Fonts.sans, size: 100).cap
+        let boxes = title.letters(at: .resting(5)).compactMap { $0.path.boundingBox }
+        #expect(boxes.count == 4)
+        for box in boxes {
+            #expect(Swift.abs(box.ury.underlying - 400) < 3)
+            #expect(Swift.abs(box.lly.underlying - (400 - cap)) < 3)
+        }
+    }
 }

@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Subtitle {
-    @frozen public struct Style: Sendable {
+    @frozen public struct Style {
         public var ink: Picture.Ink
 
         public var measure: Double

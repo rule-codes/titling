@@ -1,7 +1,7 @@
 public import Picture
 
 extension Titling.Transcript {
-    @frozen public struct Line: Sendable, Hashable {
+    @frozen public struct Line: Hashable {
         public var mark: Mark
         public var text: Swift.String
 
@@ -49,7 +49,7 @@ extension Titling.Transcript.Line {
         func words(_ glyphs: ArraySlice<[UInt8]>) -> Swift.String {
             Swift.String(decoding: glyphs.joined(), as: UTF8.self)
         }
-        guard let room, paragraph.count > room else { return [(0, words(paragraph[...]))] }
+        guard let room, paragraph.count > room else { return [(0, words(ArraySlice(paragraph)))] }
         var rows: [(start: Int, words: Swift.String)] = []
         var row = 0
         var end: Int?

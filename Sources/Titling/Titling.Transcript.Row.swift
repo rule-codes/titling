@@ -2,7 +2,7 @@ public import Picture
 import Standard_Library_Extensions
 
 extension Titling.Transcript {
-    @frozen public struct Row: Sendable {
+    @frozen public struct Row {
         public let start: Int
         public let text: Typesetting.Text
         public let paths: [Picture.Plane.Path]
@@ -26,3 +26,6 @@ extension Titling.Transcript.Row {
         return count >= paths.count ? Picture.Plane.Path(text.path) : Picture.Plane.Path(subpaths: paths.prefix(count).flatMap(\.subpaths))
     }
 }
+
+extension Titling.Transcript.Row: Swift.Equatable {}
+extension Titling.Transcript.Row: Swift.Hashable {}
