@@ -146,3 +146,6 @@ extension Titling.Passage {
         return stretches
     }
 }
+
+extension Titling.Passage: Swift.Equatable {}
+extension Titling.Passage: Swift.Hashable {}

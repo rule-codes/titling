@@ -37,3 +37,6 @@ extension Titling.Transcript.Style {
         get throws(Typesetting.Error) { try typed.cell }
     }
 }
+
+extension Titling.Transcript.Style: Swift.Equatable {}
+extension Titling.Transcript.Style: Swift.Hashable {}

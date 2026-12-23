@@ -12,3 +12,6 @@ extension Titling.Counter {
         }
     }
 }
+
+extension Titling.Counter.Style: Swift.Equatable {}
+extension Titling.Counter.Style: Swift.Hashable {}

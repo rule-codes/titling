@@ -56,3 +56,6 @@ extension Titling.Title {
         return letters
     }
 }
+
+extension Titling.Title: Swift.Equatable {}
+extension Titling.Title: Swift.Hashable {}

@@ -33,3 +33,6 @@ extension Titling.Marquee {
         }
     }
 }
+
+extension Titling.Marquee.Style: Swift.Equatable {}
+extension Titling.Marquee.Style: Swift.Hashable {}

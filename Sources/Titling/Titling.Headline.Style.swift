@@ -35,3 +35,6 @@ extension Titling.Headline {
         }
     }
 }
+
+extension Titling.Headline.Style: Swift.Equatable {}
+extension Titling.Headline.Style: Swift.Hashable {}

@@ -47,3 +47,6 @@ extension Titling.Marquee {
         return wrapped < unit ? wrapped : 0
     }
 }
+
+extension Titling.Marquee: Swift.Equatable {}
+extension Titling.Marquee: Swift.Hashable {}

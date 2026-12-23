@@ -12,3 +12,6 @@ extension Titling.Title {
         }
     }
 }
+
+extension Titling.Title.Style: Swift.Equatable {}
+extension Titling.Title.Style: Swift.Hashable {}

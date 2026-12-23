@@ -43,3 +43,6 @@ extension Titling.Passage {
         }
     }
 }
+
+extension Titling.Passage.Style: Swift.Equatable {}
+extension Titling.Passage.Style: Swift.Hashable {}

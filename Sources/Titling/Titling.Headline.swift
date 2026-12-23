@@ -58,3 +58,6 @@ extension Titling.Headline {
         return placements
     }
 }
+
+extension Titling.Headline: Swift.Equatable {}
+extension Titling.Headline: Swift.Hashable {}

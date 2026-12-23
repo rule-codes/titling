@@ -35,3 +35,6 @@ extension Titling.Caption {
         }
     }
 }
+
+extension Titling.Caption.Style: Swift.Equatable {}
+extension Titling.Caption.Style: Swift.Hashable {}

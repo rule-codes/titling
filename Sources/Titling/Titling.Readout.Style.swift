@@ -80,3 +80,6 @@ extension Titling.Readout.Style {
         return warm.interpolated(inSRGBTo: finish, at: clamp(finished))
     }
 }
+
+extension Titling.Readout.Style: Swift.Equatable {}
+extension Titling.Readout.Style: Swift.Hashable {}
