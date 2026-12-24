@@ -51,7 +51,7 @@ extension Titling {
 
 extension Titling.Subtitle {
     public var top: Double? {
-        words.map { $0.baseline - style.ascent * $0.size }.min()
+        words.lazy.map { $0.baseline - style.ascent * $0.size }.min()
     }
 
     static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
