@@ -202,7 +202,7 @@
         func `A set title keeps the text it was laid out into`() {
             // CEILING: The counts beyond the values' own arrays are those of Picture.Ink.text.
             Self.record("Titling.Caption.init(_:at:anchor:style:)", expected: 5) {
-                Benchmark.consume(try? Titling.Caption(Self.written41, at: Self.written43, anchor: Self.written44, style: Self.written45))
+                do { Benchmark.consume(try Titling.Caption(Self.written41, at: Self.written43, anchor: Self.written44, style: Self.written45)) } catch {}
             }
             Self.record("Titling.Counter.init(_:at:anchor:style:)", expected: 6) {
                 do { Benchmark.consume(try Titling.Counter(at: Self.written43, anchor: Self.written44, style: Self.written46)) } catch {}
@@ -213,11 +213,11 @@
                 do { Benchmark.consume(try Titling.Passage(Self.written22, at: Self.written43, style: Self.written63)) } catch {}
             }
             Self.record("Titling.Readout.init(_:of:total:at:anchor:style:)", expected: 5) {
-                Benchmark.consume(try? Titling.Readout(Self.written22, of: Self.written22, total: Self.written34, at: Self.written43, anchor: Self.written44, style: Self.written69))
+                do { Benchmark.consume(try Titling.Readout(Self.written22, of: Self.written22, total: Self.written34, at: Self.written43, anchor: Self.written44, style: Self.written69)) } catch {}
             }
             Self.record("Titling.Subtitle.init(_:at:style:)", expected: 4) { do { Benchmark.consume(try Titling.Subtitle(Self.written78, at: Self.written43, style: Self.written79)) } catch {} }
             Self.record("Titling.Title.init(_:at:anchor:style:)", expected: 4) {
-                Benchmark.consume(try? Titling.Title(Self.written57, at: Self.written43, anchor: Self.written44, style: Self.written82))
+                do { Benchmark.consume(try Titling.Title(Self.written57, at: Self.written43, anchor: Self.written44, style: Self.written82)) } catch {}
             }
             Self.record("Titling.Transcript.init(_:at:style:)", expected: 4) { do { Benchmark.consume(try Titling.Transcript(Self.written87, at: Self.written43, style: Self.written36)) } catch {} }
         }
