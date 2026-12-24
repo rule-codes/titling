@@ -4,7 +4,7 @@ enum Fonts {
     static let sans = font(advances: [500, 250, 520, 600, 640])
     static let mono = font(advances: [600, 600, 600, 600, 600]).fixed
 
-    static func font(advances: [UInt16]) -> ISO.`14496-22`.FontFile {
+    static func font(advances: [UInt16]) -> ISO.`14496`.`22`.FontFile {
         let contours: [[[(x: Int, y: Int)]]] = [
             [[(40, 0), (460, 0), (460, 700), (40, 700)]],
             [],
@@ -16,8 +16,8 @@ enum Fonts {
         for scalar in UInt32(0x21)...0x7E {
             mapping[scalar] = UInt16(2 + scalar % 3)
         }
-        return ISO.`14496-22`.FontFile(
-            sketches: zip(advances, contours).map { ISO.`14496-22`.Sketch(advance: $0, contours: $1) },
+        return ISO.`14496`.`22`.FontFile(
+            sketches: zip(advances, contours).map { ISO.`14496`.`22`.Sketch(advance: $0, contours: $1) },
             mapping: mapping
         )
     }

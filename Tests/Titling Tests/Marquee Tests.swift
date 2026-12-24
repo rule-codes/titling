@@ -7,7 +7,7 @@ import Testing
 @Suite struct `Marquee Tests` {
     typealias Tests = `Graphics Tests`
 
-    static func marquee(_ font: ISO.`14496-22`.FontFile) throws -> Titling.Marquee {
+    static func marquee(_ font: ISO.`14496`.`22`.FontFile) throws -> Titling.Marquee {
         try Titling.Marquee(
             ["SHAPE TYPE COLOUR", "MOTION"],
             in: Picture.Plane.Rectangle(llx: 0, lly: 100, urx: 1200, ury: 600),
@@ -63,7 +63,7 @@ import Testing
         }
     }
 
-    static func styled(_ font: ISO.`14496-22`.FontFile, rise: Double? = nil, slot: Titling.Slot? = nil, starts: [Double] = []) throws -> Titling.Marquee {
+    static func styled(_ font: ISO.`14496`.`22`.FontFile, rise: Double? = nil, slot: Titling.Slot? = nil, starts: [Double] = []) throws -> Titling.Marquee {
         try Titling.Marquee(
             ["SHAPE TYPE COLOUR", "MOTION"],
             in: Picture.Plane.Rectangle(llx: 0, lly: 100, urx: 1200, ury: 600),
