@@ -15,7 +15,7 @@ extension Titling.Typing {
     public init(_ text: some Swift.StringProtocol, key: Threefry.Key, cadence: Cadence, from start: Rational, to end: Rational) {
         let jitter = Timeline.Jitter(key: key, spread: cadence.spread)
         var weights: [Rational] = []
-        weights.reserveCapacity(Swift.max(text.utf8.count - 1, 0))
+        weights.reserveCapacity(text.utf8.dropLast().count)
         var previous: UInt8?
         var count = 0
         for byte in text.utf8 where byte != 0x0a && byte & 0xc0 != 0x80 {
