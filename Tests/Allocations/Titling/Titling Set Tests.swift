@@ -193,7 +193,7 @@
         private static let written84: Titling.Transcript.Line = Titling.Transcript.Line(Self.written40, Self.written22)
         private static let written87: [Titling.Transcript.Line] = [Self.written84]
         private static let written88: Rational = 1
-        private static let written89: Swift.Array<Rational> = [Self.written88]
+        private static let written89: [Rational] = [Self.written88]
         private static let written90: Swift.UInt64 = 1
         private static let written91: Threefry.Key = Threefry.Key(Self.written90, Self.written90)
         private static let written92: Titling.Typing.Cadence = Titling.Typing.Cadence.hand
