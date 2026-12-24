@@ -102,10 +102,14 @@ import Timeline
 
     @Test func `rows break at line feeds and before a word past the columns, a diagnostic's rows under its first word`() throws {
         let line = Titling.Transcript.Line(.label("note:", Picture.Color(hex: 0x00FFFF)), "one two three\nfour")
-        #expect(line.rows(within: nil).map(\.words) == ["one two three", "four"])
-        #expect(line.rows(within: nil).map(\.start) == [0, 13])
-        #expect(line.rows(within: 12).map(\.words) == ["one", "two", "three", "four"])
-        #expect(line.rows(within: 12).map(\.start) == [0, 4, 8, 13])
+        var whole: [(start: Int, words: Swift.String)] = []
+        line.rows(within: nil) { whole.append(($0, $1)) }
+        #expect(whole.map(\.words) == ["one two three", "four"])
+        #expect(whole.map(\.start) == [0, 13])
+        var narrow: [(start: Int, words: Swift.String)] = []
+        line.rows(within: 12) { narrow.append(($0, $1)) }
+        #expect(narrow.map(\.words) == ["one", "two", "three", "four"])
+        #expect(narrow.map(\.start) == [0, 4, 8, 13])
         #expect(try Titling.Transcript.Setting(line, style: Self.transcript(Fonts.mono)).columns == 6 + 13)
     }
 

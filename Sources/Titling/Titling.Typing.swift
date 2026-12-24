@@ -13,13 +13,17 @@ extension Titling {
 
 extension Titling.Typing {
     public init(_ text: some Swift.StringProtocol, key: Threefry.Key, cadence: Cadence, from start: Rational, to end: Rational) {
-        var glyphs: [[UInt8]] = []
-        for byte in text.utf8 where byte != 0x0a {
-            if byte & 0xc0 == 0x80, let last = glyphs.indices.last { glyphs[last].append(byte) } else { glyphs.append([byte]) }
-        }
         let jitter = Timeline.Jitter(key: key, spread: cadence.spread)
-        let weights = glyphs.indices.dropFirst().map { cadence.weight(of: glyphs, at: $0, jitter: jitter) }
-        self.init(Cardinal(UInt(glyphs.count)), from: start, to: end, weights: weights)
+        var weights: [Rational] = []
+        weights.reserveCapacity(Swift.max(text.utf8.count - 1, 0))
+        var previous: UInt8?
+        var count = 0
+        for byte in text.utf8 where byte != 0x0a && byte & 0xc0 != 0x80 {
+            if let previous { weights.append(cadence.weight(from: previous, to: byte, at: count, jitter: jitter)) }
+            previous = byte
+            count += 1
+        }
+        self.init(Cardinal(UInt(count)), from: start, to: end, weights: weights)
     }
 }
 

@@ -29,7 +29,8 @@ extension Titling.Transcript.Setting {
         self.length = Int(clamping: line.length)
         self.lead = line.lead
         var rows: [Titling.Transcript.Row] = []
-        for (start, words) in line.rows(within: style.columns) {
+        let ink = self.ink
+        try line.rows(within: style.columns) { start, words throws(Typesetting.Error) in
             rows.append(Titling.Transcript.Row(start: Cardinal(UInt(start)), text: try ink.text(words)))
         }
         self.rows = rows

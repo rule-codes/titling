@@ -30,37 +30,54 @@ extension Titling.Transcript.Line {
         }
     }
 
-    func rows(within columns: Cardinal?) -> [(start: Int, words: Swift.String)] {
+    func rows<Failure: Swift.Error>(within columns: Cardinal?, _ row: (Int, Swift.String) throws(Failure) -> Void) throws(Failure) {
         let room = columns.map { Swift.max(Int(clamping: $0) - lead, 1) }
-        var glyphs: [[UInt8]] = []
-        for byte in text.utf8 {
-            if byte & 0xc0 == 0x80, let last = glyphs.indices.last { glyphs[last].append(byte) } else { glyphs.append([byte]) }
+        let bytes = text.utf8
+        var paragraph = bytes.startIndex
+        var offset = 0
+        while true {
+            var end = paragraph
+            var count = 0
+            while end < bytes.endIndex, bytes[end] != 0x0a {
+                if bytes[end] & 0xc0 != 0x80 { count += 1 }
+                bytes.formIndex(after: &end)
+            }
+            try Self.wrap(bytes[paragraph..<end], count: count, within: room) { start, words throws(Failure) in try row(offset + start, words) }
+            guard end < bytes.endIndex else { return }
+            offset += count
+            paragraph = bytes.index(after: end)
         }
-        var rows: [(start: Int, words: Swift.String)] = []
-        var start = 0
-        for paragraph in glyphs.split(separator: [0x0a], omittingEmptySubsequences: false) {
-            rows += Self.wrapped(Swift.Array(paragraph), within: room).map { (start + $0.start, $0.words) }
-            start += paragraph.count
-        }
-        return rows
     }
 
-    static func wrapped(_ paragraph: [[UInt8]], within room: Int?) -> [(start: Int, words: Swift.String)] {
-        func words(_ glyphs: ArraySlice<[UInt8]>) -> Swift.String {
-            Swift.String(decoding: glyphs.joined(), as: UTF8.self)
-        }
-        guard let room, paragraph.count > room else { return [(0, words(ArraySlice(paragraph)))] }
-        var rows: [(start: Int, words: Swift.String)] = []
-        var row = 0
-        var end: Int?
-        for word in paragraph.split(separator: [0x20]) {
-            if let last = end, word.endIndex - row > room {
-                rows.append((row, words(paragraph[row..<last])))
-                row = word.startIndex
+    static func wrap<Failure: Swift.Error>(
+        _ paragraph: Substring.UTF8View,
+        count: Int,
+        within room: Int?,
+        _ row: (Int, Swift.String) throws(Failure) -> Void
+    ) throws(Failure) {
+        guard let room, count > room else { return try row(0, Swift.String(decoding: paragraph, as: UTF8.self)) }
+        var first = paragraph.startIndex
+        var firstAt = 0
+        var last: Substring.Index?
+        var index = paragraph.startIndex
+        var at = 0
+        while index < paragraph.endIndex {
+            guard paragraph[index] != 0x20 else {
+                paragraph.formIndex(after: &index)
+                at += 1
+                continue
             }
-            end = word.endIndex
+            let (word, wordAt) = (index, at)
+            while index < paragraph.endIndex, paragraph[index] != 0x20 {
+                if paragraph[index] & 0xc0 != 0x80 { at += 1 }
+                paragraph.formIndex(after: &index)
+            }
+            if let end = last, at - firstAt > room {
+                try row(firstAt, Swift.String(decoding: paragraph[first..<end], as: UTF8.self))
+                (first, firstAt) = (word, wordAt)
+            }
+            last = index
         }
-        rows.append((row, words(paragraph[row...])))
-        return rows
+        try row(firstAt, Swift.String(decoding: paragraph[first...], as: UTF8.self))
     }
 }

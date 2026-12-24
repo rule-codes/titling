@@ -32,10 +32,10 @@ extension Titling.Typing.Cadence {
 }
 
 extension Titling.Typing.Cadence {
-    func weight(of glyphs: [[UInt8]], at position: Int, jitter: Timeline.Jitter) -> Rational {
+    func weight(from previous: UInt8, to next: UInt8, at position: Int, jitter: Timeline.Jitter) -> Rational {
         var weight = jitter.weight(at: UInt64(position))
-        if glyphs[position - 1] == [0x20] { weight *= word }
-        if glyphs[position] == [0x20] { weight *= space }
+        if previous == 0x20 { weight *= word }
+        if next == 0x20 { weight *= space }
         return weight
     }
 }
