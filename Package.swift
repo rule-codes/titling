@@ -12,6 +12,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/picture", branch: "main", traits: ["CPU", "Coder", "Drawing", "Metal", "PNG", "FileCache"]),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
+        .package(url: "https://github.com/rule-codes/threefry", branch: "main"),
         .package(url: "https://github.com/rule-codes/timeline", branch: "main"),
     ],
     targets: [
@@ -21,6 +22,7 @@ let package = Package(
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Picture", package: "picture"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .product(name: "Threefry", package: "threefry"),
                 .product(name: "Timeline", package: "timeline"),
             ]
         ),
@@ -31,6 +33,7 @@ let package = Package(
                 .product(name: "ISO 14496-22 Test Support", package: "iso-14496-22"),
                 .product(name: "Picture", package: "picture"),
                 .product(name: "Picture Test Support", package: "picture"),
+                .product(name: "Threefry", package: "threefry"),
                 .product(name: "Timeline", package: "timeline"),
             ]
         ),

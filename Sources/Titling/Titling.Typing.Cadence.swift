@@ -1,4 +1,5 @@
 public import Picture
+import Threefry
 import Timeline
 
 extension Titling.Typing {
@@ -32,7 +33,7 @@ extension Titling.Typing.Cadence {
 }
 
 extension Titling.Typing.Cadence {
-    func weight(from previous: UInt8, to next: UInt8, at position: Int, jitter: Timeline.Jitter) -> Rational {
+    func weight(from previous: UInt8, to next: UInt8, at position: Int, jitter: Threefry.Jitter) -> Rational {
         var weight = jitter.weight(at: UInt64(position))
         if previous == 0x20 { weight *= word }
         if next == 0x20 { weight *= space }

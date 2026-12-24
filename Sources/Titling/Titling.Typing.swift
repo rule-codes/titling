@@ -1,4 +1,5 @@
 public import Picture
+public import Threefry
 public import Timeline
 
 extension Titling {
@@ -13,7 +14,7 @@ extension Titling {
 
 extension Titling.Typing {
     public init(_ text: some Swift.StringProtocol, key: Threefry.Key, cadence: Cadence, from start: Rational, to end: Rational) {
-        let jitter = Timeline.Jitter(key: key, spread: cadence.spread)
+        let jitter = Threefry.Jitter(key: key, spread: cadence.spread)
         var weights: [Rational] = []
         weights.reserveCapacity(text.utf8.dropLast().count)
         var previous: UInt8?

@@ -1,5 +1,6 @@
 import Picture
 import Testing
+import Threefry
 import Timeline
 
 @testable import Titling
@@ -73,7 +74,7 @@ import Timeline
     @Test func `a cadence strikes one key for each glyph, a line feed none, at the jitter's weights`() throws {
         let key = Threefry.Key(3, 4)
         let typing = Titling.Typing("ab\ncd", key: key, cadence: Self.cadence, from: .zero, to: try Self.end)
-        let jitter = Timeline.Jitter(key: key, spread: Self.cadence.spread)
+        let jitter = Threefry.Jitter(key: key, spread: Self.cadence.spread)
         let weights = [jitter.weight(at: 1), jitter.weight(at: 2), jitter.weight(at: 3)]
         #expect(typing == Titling.Typing(4, from: .zero, to: try Self.end, weights: weights))
         #expect(typing.strokes == typing.series.instants)
