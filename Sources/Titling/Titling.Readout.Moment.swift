@@ -1,27 +1,20 @@
 public import Picture
+import Product_Macro
 
 extension Titling.Readout {
+    @Memberwise
     @frozen public struct Moment: Hashable {
         public var count: Cardinal
 
-        public var shown: Double
+        public var shown: Double = 1
 
-        public var heat: Double
+        public var heat: Double = 0
 
-        public var finished: Double
+        public var finished: Double = 0
 
-        public var flash: Double
+        public var flash: Double = 0
 
-        public var light: Double
-
-        public init(count: Cardinal, shown: Double = 1, heat: Double = 0, finished: Double = 0, flash: Double = 0, light: Double = 1) {
-            self.count = count
-            self.shown = shown
-            self.heat = heat
-            self.finished = finished
-            self.flash = flash
-            self.light = light
-        }
+        public var light: Double = 1
     }
 }
 

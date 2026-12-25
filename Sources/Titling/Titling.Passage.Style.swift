@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Titling.Passage {
+    @Memberwise
     @frozen public struct Style {
         public var ink: Picture.Ink
 
@@ -19,28 +21,6 @@ extension Titling.Passage {
         public var source: Picture.Ink
 
         public var gap: Double
-
-        public init(
-            ink: Picture.Ink,
-            second: Picture.Color,
-            measure: Double,
-            leading: Double,
-            rule: Picture.Color,
-            weight: Double,
-            drop: Double,
-            source: Picture.Ink,
-            gap: Double
-        ) {
-            self.ink = ink
-            self.second = second
-            self.measure = measure
-            self.leading = leading
-            self.rule = rule
-            self.weight = weight
-            self.drop = drop
-            self.source = source
-            self.gap = gap
-        }
     }
 }
 

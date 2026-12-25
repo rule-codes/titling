@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "Titling", targets: ["Titling"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Number"]),
         .package(url: "https://github.com/rule-codes/picture", branch: "main", traits: ["CPU", "Coder", "Drawing", "Metal", "PNG", "FileCache"]),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
@@ -19,6 +20,7 @@ let package = Package(
         .target(
             name: "Titling",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Picture", package: "picture"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),

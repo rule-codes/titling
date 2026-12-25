@@ -1,19 +1,13 @@
 public import Picture
+import Product_Macro
 
 extension Titling.Title.Style {
+    @Memberwise
     @frozen public struct Run: Hashable {
-        public var color: Picture.Color?
+        public var color: Picture.Color? = nil
         public var rise: Double
         public var grow: Double
         public var fade: Double
-        public var floor: Double
-
-        public init(color: Picture.Color? = nil, rise: Double, grow: Double, fade: Double, floor: Double = 0) {
-            self.color = color
-            self.rise = rise
-            self.grow = grow
-            self.fade = fade
-            self.floor = floor
-        }
+        public var floor: Double = 0
     }
 }

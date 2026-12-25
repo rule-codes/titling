@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Titling.Headline {
+    @Memberwise
     @frozen public struct Style {
         public var ink: Picture.Ink
 
@@ -15,24 +17,6 @@ extension Titling.Headline {
         public var slot: Titling.Slot
 
         public var span: Double
-
-        public init(
-            ink: Picture.Ink,
-            second: Picture.Color,
-            measure: Double,
-            pitch: Double,
-            rise: Double,
-            slot: Titling.Slot,
-            span: Double
-        ) {
-            self.ink = ink
-            self.second = second
-            self.measure = measure
-            self.pitch = pitch
-            self.rise = rise
-            self.slot = slot
-            self.span = span
-        }
     }
 }
 

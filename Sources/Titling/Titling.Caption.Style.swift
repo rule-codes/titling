@@ -1,6 +1,8 @@
 public import Picture
+import Product_Macro
 
 extension Titling.Caption {
+    @Memberwise
     @frozen public struct Style {
         public var transcript: Titling.Transcript.Style
 
@@ -15,24 +17,6 @@ extension Titling.Caption {
         public var vertical: Double
 
         public var rise: Double
-
-        public init(
-            transcript: Titling.Transcript.Style,
-            plate: Picture.Plate,
-            ascent: Double,
-            descent: Double,
-            horizontal: Double,
-            vertical: Double,
-            rise: Double
-        ) {
-            self.transcript = transcript
-            self.plate = plate
-            self.ascent = ascent
-            self.descent = descent
-            self.horizontal = horizontal
-            self.vertical = vertical
-            self.rise = rise
-        }
     }
 }
 
