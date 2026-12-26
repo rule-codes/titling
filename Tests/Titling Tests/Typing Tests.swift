@@ -38,6 +38,14 @@ import Timeline
         #expect(typing.strokes == [.zero, Rational(1), try Rational(numerator: 17, denominator: 10), try Rational(numerator: 16, denominator: 5)])
     }
 
+    @Test func `a line's moment takes the typed share and the caret from its typing`() throws {
+        let typing = Titling.Typing(4, from: Rational(1), to: Rational(2), weights: [Rational(1), Rational(1), Rational(1)])
+        let blink = try Rational(numerator: 1, denominator: 4)
+        #expect(Titling.Transcript.Line.Moment(typing, at: .zero, blink: blink) == .init(typed: 0, caret: 1))
+        #expect(Titling.Transcript.Line.Moment(typing, at: Rational(2), blink: blink) == .init(typed: 1, caret: 1))
+        #expect(Titling.Transcript.Line.Moment(typing, at: Rational(2) + blink, blink: blink) == .init(typed: 1, caret: 0))
+    }
+
     static let recorded: [Swift.String] = [
         "1/1", "347927/295042", "197116/147521", "212796/147521", "478197/295042", "493583/295042",
         "1082401/590084", "1166401/590084", "1271961/590084", "1366811/590084", "1449341/590084", "746059/295042",

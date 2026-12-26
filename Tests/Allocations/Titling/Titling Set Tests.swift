@@ -228,6 +228,8 @@
             Self.record("Titling.Typing.init(_:key:cadence:from:to:)", expected: 1) {
                 Benchmark.consume(Titling.Typing(Self.written22, key: Self.written91, cadence: Self.written92, from: Self.written88, to: Self.written88))
             }
+            let typing = Titling.Typing(Self.written34, from: Self.written88, to: Self.written88, weights: Self.written89)
+            Self.record("Titling.Transcript.Line.Moment.init(_:at:blink:)", expected: 0) { Benchmark.consume(Titling.Transcript.Line.Moment(typing, at: Self.written88, blink: Self.written88)) }
         }
     }
 #endif
