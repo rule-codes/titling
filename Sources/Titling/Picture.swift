@@ -51,12 +51,11 @@ extension Picture {
         let (left, right, top, bottom) = (region.llx.underlying, region.urx.underlying, region.lly.underlying, region.ury.underlying)
         let cap = marquee.cap
         var elements: [Picture.Element] = []
-        for (index, risen) in zip(0..<Int(clamping: marquee.rows), moment.rows) where risen > 0 {
-            let row = Ordinal(UInt(index))
-            let text = marquee.set(row: row)
-            let unit = text.width + style.gap
-            guard unit > 0 else { continue }
-            let face = style.faces.isEmpty ? .filled : style.faces[index % style.faces.count]
+        for (index, risen) in zip(0..<UInt(marquee.rows), moment.rows) where risen > 0 {
+            let row = Ordinal(index)
+            let unit = marquee.unit(row: row)
+            guard unit > 0, let text = marquee.set(row: row) else { continue }
+            let face = Titling.recurring(row, in: style.faces) ?? .filled
             let shape: Picture.Element =
                 switch face {
                 case .filled: .fill(Picture.Plane.Path(text.path), .solid(style.ink.color))
@@ -99,7 +98,7 @@ extension Picture {
         }
         for (mark, share) in zip(passage.marks, moment.marks) where share > 0.001 {
             let drawn = Swift.min(share, 1)
-            for index in mark.clamped(to: 0..<passage.words.count) {
+            for index in passage.within(mark) {
                 let word = passage.words[index]
                 elements.append(word.text.placed(.init(.solid(style.second.with(alpha: Float(drawn)))), at: Picture.Plane.Point<2>([word.x, word.baseline])))
             }
@@ -139,10 +138,12 @@ extension Picture {
         let (left, top) = (frame.llx.underlying, frame.lly.underlying)
         let (start, end) = (left + style.inset, frame.urx.underlying - style.inset)
         let baseline = top + style.baseline
-        let glyphs = line.glyphs
-        let counted = Int(bitPattern: Typesetting.Text.length(of: readout.label)) + 1
-        let after = counted + Int(bitPattern: Typesetting.Text.length(of: readout.figures(of: .zero))) + 1
-        let x = { (place: Int) in start + (place < glyphs.count ? glyphs[place].origin[0] : line.width) }
+        let past = { (glyphs: Swift.ArraySlice<Typesetting.Glyph>, words: Swift.String) in
+            glyphs.dropFirst(Int(clamping: UInt(Typesetting.Text.length(of: words)))).dropFirst()
+        }
+        let counted = past(line.glyphs[...], readout.label)
+        let after = past(counted, readout.figures(of: .zero))
+        let x = { (glyphs: Swift.ArraySlice<Typesetting.Glyph>) in start + glyphs.prefix(1).reduce(line.width) { _, glyph in glyph.origin[0] } }
         let lit = style.lit(heat: moment.heat, finished: moment.finished)
         let hot = Swift.max(moment.heat, moment.finished)
         let clamp = { (value: Double) in Float(value.clamped(to: 0...1)) }
@@ -244,7 +245,7 @@ extension Picture {
             content.append(text.placed(.init(.solid(color.faded(by: marked))), at: origin))
         }
         let start = origin[0] + Double(setting.lead) * advance
-        let standing = Titling.standing(moment.typed, of: Cardinal(UInt(setting.length)))
+        let standing = Titling.standing(moment.typed, of: setting.length)
         let rows = setting.rows
         for (number, row) in rows.enumerated() where row.standing(standing) > 0 {
             let baseline = origin[1] + Double(number) * style.leading

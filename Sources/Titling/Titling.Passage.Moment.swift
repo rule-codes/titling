@@ -20,6 +20,6 @@ extension Titling.Passage.Moment {
     public static let hidden = Self(shown: 0, source: 0)
 
     public static func resting(_ marks: Cardinal) -> Self {
-        Self(marks: Swift.Array(repeating: 1, count: Int(clamping: marks)))
+        Self(marks: (0..<UInt(marks)).map { _ in 1 })
     }
 }

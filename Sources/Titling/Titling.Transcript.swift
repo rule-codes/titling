@@ -24,15 +24,18 @@ extension Titling {
 
 extension Titling.Transcript {
     public var rows: Cardinal {
-        Cardinal(UInt(settings.reduce(0) { $0 + $1.rows.count }))
+        Cardinal(settings.reduce(0) { $0 + UInt($1.rows.count) })
     }
 
     public var width: Double {
-        Double(settings.reduce(0) { Swift.max($0, $1.columns) }) * advance
+        settings.reduce(0) { Swift.max($0, $1.columns) } * advance
     }
 
     var baselines: [Double] {
-        let before = settings.reduce(into: [0]) { rows, setting in rows.append(rows[rows.endIndex - 1] + setting.rows.count) }
-        return before.dropLast().map { place[1] + Double($0) * style.leading }
+        var before = 0.0
+        return settings.map { setting in
+            defer { before += Double(setting.rows.count) }
+            return place[1] + before * style.leading
+        }
     }
 }

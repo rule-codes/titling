@@ -4,10 +4,10 @@ extension Titling.Transcript {
     @usableFromInline struct Setting: Sendable {
         let mark: Typesetting.Text?
         let ink: Picture.Ink
-        let length: Int
+        let length: Cardinal
         let lead: Int
         let rows: [Row]
-        let columns: Int
+        let columns: Double
     }
 }
 
@@ -26,14 +26,14 @@ extension Titling.Transcript.Setting {
             self.mark = nil
             self.ink = style.said
         }
-        self.length = Int(clamping: line.length)
+        self.length = line.length
         self.lead = line.lead
         var rows: [Titling.Transcript.Row] = []
         let ink = self.ink
         try line.rows(within: style.columns) { start, words throws(Typesetting.Error) in
-            rows.append(Titling.Transcript.Row(start: Cardinal(UInt(start)), text: try ink.text(words)))
+            rows.append(Titling.Transcript.Row(start: Cardinal(UInt(clamping: start)), text: try ink.text(words)))
         }
         self.rows = rows
-        self.columns = lead + rows.reduce(0) { Swift.max($0, $1.paths.count) }
+        self.columns = Double(lead) + Double(rows.reduce(0) { Swift.max($0, $1.paths.count) })
     }
 }

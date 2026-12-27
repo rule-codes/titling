@@ -96,4 +96,18 @@ import Testing
             #expect(Swift.abs(box.lly.underlying - (400 - cap)) < 3)
         }
     }
+
+    @Test func `a title without runs draws no letter, and one with fewer runs than parts takes them in turn`() throws {
+        let place = Picture.Plane.Point<2>([600, 400])
+        let ink = Picture.Ink(font: Fonts.sans, size: 100, color: .white)
+        let bare = try Titling.Title(["AB"], at: place, anchor: .leading, style: .init(ink: ink, runs: []))
+        #expect(bare.letters(at: .resting(2)).isEmpty)
+        let styled = try Titling.Title(
+            ["A", "B", "C"],
+            at: place,
+            anchor: .leading,
+            style: .init(ink: ink, runs: [.init(color: Self.red, rise: 0, grow: 0, fade: 1), .init(color: Self.blue, rise: 0, grow: 0, fade: 1)])
+        )
+        #expect(styled.letters(at: .resting(3)).map(\.color) == [Self.red, Self.blue, Self.red])
+    }
 }

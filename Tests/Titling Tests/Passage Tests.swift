@@ -85,4 +85,33 @@ import Testing
         #expect(Picture(cited, at: .resting(0)).elements.count == Picture(bare, at: .resting(0)).elements.count + 1)
         #expect(try Titling.Passage("", at: place, style: style).last == 200)
     }
+
+    @Test func `a mark reaching beyond the words holds only the words there are`() throws {
+        let passage = try Titling.Passage("AB CD", at: Picture.Plane.Point<2>([0, 100]), style: Self.style(measure: 3000))
+        #expect(passage.stretches(of: 1..<9).map(\.to) == passage.stretches(of: 1..<2).map(\.to))
+        #expect(passage.stretches(of: 5..<9).isEmpty)
+        #expect(passage.stretches(of: 0..<0).isEmpty)
+    }
+
+    @Test func `a phrase longer than what is left of the text has no span`() {
+        #expect(Titling.Passage.span(of: "a b", in: "a") == nil)
+        #expect(Titling.Passage.span(of: "b", in: "a") == nil)
+        #expect(Titling.Passage.span(of: "a", in: "") == nil)
+    }
+
+    @Test func `a passage half shown is the whole passage in a layer half clear`() throws {
+        let passage = try Titling.Passage("AB CD", at: Picture.Plane.Point<2>([0, 100]), style: Self.style(measure: 3000))
+        #expect(Picture(passage, at: .init(shown: 0.5)) == [.layer(Picture.Layer(Picture(passage, at: .init()), opacity: 0.5))])
+    }
+
+    @Test func `the row above keeps its last word where the last row would become the wider`() {
+        #expect(Titling.Passage.rows([1, 1, 30, 2, 3], space: 2, measure: 37) == [0..<3, 3..<5])
+        #expect(Titling.Passage.rows([1, 1, 30, 2], space: 2, measure: 37) == [0..<2, 2..<4], "a last word alone takes one all the same")
+    }
+
+    @Test func `a passage, a mark and a source are drawn from above a thousandth on`() throws {
+        let passage = try Titling.Passage("AB", marks: [0..<1], source: "CD", at: Picture.Plane.Point<2>([0, 100]), style: Self.style(measure: 3000))
+        #expect(Picture(passage, at: .init(shown: 0.001)) == .empty)
+        #expect(Picture(passage, at: .init(marks: [0.001], source: 0.001)) == Picture(passage, at: .init(marks: [0], source: 0)))
+    }
 }

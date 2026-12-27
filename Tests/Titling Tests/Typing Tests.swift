@@ -96,4 +96,25 @@ import Timeline
             #expect(Int(clamping: typing.standing(at: instant)) == typing.strokes.filter { $0 <= instant }.count)
         }
     }
+
+    @Test func `the hand's cadence spreads by half, waits half as long again before a word and seven tenths before a space`() throws {
+        #expect(Self.cadence.spread.share == .half)
+        #expect(Self.cadence.word == (try Rational(numerator: 3, denominator: 2)))
+        #expect(Self.cadence.space == (try Rational(numerator: 7, denominator: 10)))
+    }
+
+    @Test func `a caret that does not blink is always lit, and a typing of nothing has typed all of it`() throws {
+        let typing = try Titling.Typing(2, from: Rational(1), to: Rational(2), weights: [Rational(1)])
+        for instant in [.zero, Rational(1), try Rational(numerator: 3, denominator: 2), Rational(2), Rational(9)] {
+            #expect(typing.lit(at: instant, blink: .zero))
+            #expect(typing.lit(at: instant, blink: Rational(-1)))
+        }
+        #expect(try Titling.Typing(.zero, from: .zero, to: Rational(1), weights: []).share(at: .zero) == 1)
+    }
+
+    @Test func `the caret is lit while keys are struck, and blinks from the last stroke and before the first`() throws {
+        let typing = try Titling.Typing(2, from: Rational(4), to: Rational(8), weights: [Rational(1)])
+        let lit = try (-2...12).map { typing.lit(at: Rational($0), blink: try Rational(numerator: 1, denominator: 1)) }
+        #expect(lit == [true, true, true, false, true, false, true, true, true, true, true, false, true, false, true])
+    }
 }

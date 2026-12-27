@@ -12,7 +12,7 @@ extension Titling.Passage {
 
 extension Titling.Passage.Words: IteratorProtocol {
     mutating func next() -> Substring? {
-        while let first = rest.first, separates(first) { rest = rest.dropFirst() }
+        rest = rest.drop(while: separates)
         guard !rest.isEmpty else { return nil }
         let end = rest.firstIndex(where: separates) ?? rest.endIndex
         let word = rest[..<end]

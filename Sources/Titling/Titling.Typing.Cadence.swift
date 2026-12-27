@@ -19,17 +19,7 @@ extension Titling.Typing {
 }
 
 extension Titling.Typing.Cadence {
-    public static let hand: Self = {
-        do {
-            return Self(
-                spread: try Threefry.Jitter.Spread(.half),
-                word: try Rational(numerator: 3, denominator: 2),
-                space: try Rational(numerator: 7, denominator: 10)
-            )
-        } catch {
-            preconditionFailure()
-        }
-    }()
+    public static let hand = Self(spread: .half, word: 1.5, space: 0.7)
 }
 
 extension Titling.Typing.Cadence {

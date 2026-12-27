@@ -100,4 +100,50 @@ import Testing
     @Test func `a marquee at rest has every row up and has not travelled`() {
         #expect(Titling.Marquee.Moment.resting(3) == .init(travel: 0, rows: [1, 1, 1]))
     }
+
+    @Test func `a marquee of no lines has no rows, no unit and no offset`() throws {
+        let plain = try Self.styled(Fonts.sans)
+        let empty = try Titling.Marquee([], in: plain.frame, style: plain.style)
+        #expect(empty.rows == .zero)
+        #expect(empty.unit(row: 0) == 0)
+        #expect(empty.offset(row: 0, travel: 10) == 0)
+        #expect(Picture(empty, at: .init(travel: 10, rows: [1, 1])) == .empty)
+    }
+
+    @Test func `a marquee whose rows cannot be counted has none`() throws {
+        var marquee = try Self.styled(Fonts.sans)
+        #expect(marquee.rows == 5)
+        marquee.frame = Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1200, ury: .quantized(.infinity))
+        #expect(marquee.rows == .zero)
+        marquee.frame = Picture.Plane.Rectangle(llx: 0, lly: 100, urx: 1200, ury: 100)
+        #expect(marquee.rows == .zero)
+        var style = marquee.style
+        style.pitch = 0
+        let flat = try Titling.Marquee(["A"], in: Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1200, ury: 600), style: style)
+        #expect(flat.rows == .zero)
+    }
+
+    @Test func `the last row that can be named takes its line, start and way in turn like any other`() throws {
+        let marquee = try Self.styled(Fonts.sans, starts: [0, 37])
+        let last = Ordinal(UInt.max)
+        #expect(marquee.unit(row: last) == marquee.unit(row: 1))
+        #expect(marquee.offset(row: last, travel: 10) == marquee.offset(row: 1, travel: 10))
+    }
+
+    @Test func `rows whose unit is nothing are not drawn and stand still, and without faces a row is filled`() throws {
+        let plain = try Self.styled(Fonts.sans)
+        var style = plain.style
+        style.faces = []
+        let filled = try Titling.Marquee(plain.lines, in: plain.frame, style: style)
+        #expect(Picture(filled, at: .resting(5)) == Picture(plain, at: .resting(5)))
+        style.gap = -10_000
+        let closed = try Titling.Marquee(plain.lines, in: plain.frame, style: style)
+        #expect(closed.offset(row: 0, travel: 10) == 0)
+        #expect(Picture(closed, at: .resting(5)) == .empty)
+        #expect(plain.offset(row: 0, travel: .infinity) == 0)
+    }
+
+    @Test func `a row a hair before its start stands at its start, not a whole unit on`() throws {
+        #expect(try Self.styled(Fonts.sans).offset(row: 0, travel: -1e-17) == 0)
+    }
 }

@@ -43,7 +43,6 @@ extension Titling.Typing {
     }
 
     public func lit(at instant: Rational, blink: Rational) -> Bool {
-        guard blink > .zero else { return true }
         let since: Rational
         if let first = strokes.first, let last = strokes.last, instant >= first {
             guard instant >= last else { return true }

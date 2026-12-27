@@ -17,6 +17,6 @@ extension Titling.Subtitle.Moment {
     public static let hidden = Self([], band: 0)
 
     public static func resting(_ words: Cardinal) -> Self {
-        Self(Swift.Array(repeating: 1, count: Int(clamping: words)))
+        Self((0..<UInt(words)).map { _ in 1 })
     }
 }

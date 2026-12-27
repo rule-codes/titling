@@ -1,0 +1,254 @@
+[
+  {
+    "place": "Sources/Titling/Picture.swift init index",
+    "digest": "14234443b384ed74-0625bd77e6af3ec6",
+    "claim": "safe",
+    "reason": "index comes from passage.within(mark), which clamps the mark to words.indices, and words is a let.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Picture.swift init precondition",
+    "digest": "835fd6fc7618ff2a-fc7c167cd31fce98",
+    "claim": "safe",
+    "reason": "Int(clamping:) of a UInt, on this line, is never below 0, and dropFirst takes any count from 0 on, also one past the end.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.Words.swift next index",
+    "digest": "8600c3e7f598786c-5313351d5c950dc6",
+    "claim": "safe",
+    "reason": "end is an index firstIndex(where:) found in rest, or rest.endIndex, by the line above, so the slice lies within rest.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.Words.swift next index",
+    "digest": "49ba574ab4d97d4c-5313351d5c950dc6",
+    "claim": "safe",
+    "reason": "end is an index firstIndex(where:) found in rest, or rest.endIndex, two lines above, and rest is written only by this line, so the slice lies within rest.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.swift init index",
+    "digest": "dc92c5d83d9261d7-5bf6cb1e8dc34c9c",
+    "claim": "safe",
+    "reason": "index comes from Self.rows(_:space:measure:) over set.map(\\.text.width), which has one width for each entry of set. That function gives only ranges within widths.indices: each ends at an index of the loop over widths.indices or at widths.count, and begins at 0 or where the one before it ended.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.swift rows index",
+    "digest": "20c8b68897513372-4084f3dcf8c9826a",
+    "claim": "safe",
+    "reason": "above is a range this function appended to rows itself: it begins at from, which is 0 or an index of the loop over widths.indices, so it lies within widths.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.swift rows range",
+    "digest": "3ee7eb8ae61fd834-4084f3dcf8c9826a",
+    "claim": "safe",
+    "reason": "from starts at 0 and is written only on the line below this one, with an index the loop over widths.indices has reached; that loop only goes up, so from is at most index.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.swift stretches index",
+    "digest": "cc87da857422e69c-3bfc86ecf6a68825",
+    "claim": "safe",
+    "reason": "index comes from within(_:), which clamps the mark to words.indices, and words is a let.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Passage.swift within unseen",
+    "digest": "5c192be51dda291e-62e7b976325a81ff",
+    "claim": "safe",
+    "reason": "Range.clamped(to:) takes every pair of ranges; what is handed over is any mark and the indices of the array words.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Readout.Style.swift lit arithmetic",
+    "digest": "715358ae77769635-c869bd4caea2e9fe",
+    "claim": "safe",
+    "reason": "low is at most last, an index of the array accent, by the line that sets place, so one more fits.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Readout.Style.swift lit conversion",
+    "digest": "846a500f4d4279cf-c869bd4caea2e9fe",
+    "claim": "safe",
+    "reason": "place is 0, or Swift.min(heat, 1) * Double(last) with heat > 0 on the line above, so it is a number from 0 to Double(last), and last is an index of accent.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Readout.Style.swift lit index",
+    "digest": "8fa66db56657a01f-c869bd4caea2e9fe",
+    "claim": "safe",
+    "reason": "place lies from 0 to Double(last) by the line that sets it, so low, rounded down, lies from 0 to last, the last index of accent.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Readout.Style.swift lit index",
+    "digest": "49c4eaf4a3529d32-c869bd4caea2e9fe",
+    "claim": "safe",
+    "reason": "high is the least of low + 1 and last on the line above; low is at least 0 because place is, and last is the last index of accent.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Subtitle.swift init index",
+    "digest": "d55f8f6e636f35c8-147aa7ff088f9a44",
+    "claim": "safe",
+    "reason": "span comes from Self.rows(_:space:measure:) over widths, which the loop above fills with one width for each word of said. Its ranges begin at 0 or where the one before ended and end at an index of widths or at its count.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Subtitle.swift rows conversion",
+    "digest": "0480ea7c302baecf-b24bc90707b4c8fe",
+    "claim": "safe",
+    "reason": "Swift.min(Double(widths.count), x) is at most the count, also when x is infinite, and is the count when x is no number, since then no comparison with it holds; Swift.max(1, _) keeps it at 1 or more. The guard above leaves when widths is empty.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Subtitle.swift rows index",
+    "digest": "463b2c59ecf7c2b4-b24bc90707b4c8fe",
+    "claim": "safe",
+    "reason": "row is one of the ranges that rows(_:space:count:) gives for these same widths: they begin at 0 or where the one before ended and end at an index of widths or at its count.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Subtitle.swift rows range",
+    "digest": "d332fcae523a8885-910794693d7155dd",
+    "claim": "safe",
+    "reason": "from starts at 0 and is written only on the line below this one, with an index the loop over widths.indices has reached; that loop only goes up, so from is at most index.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Subtitle.swift rows range",
+    "digest": "11cd0cc82d039254-910794693d7155dd",
+    "claim": "safe",
+    "reason": "from is 0 or an index of the loop over widths.indices, so it is at most widths.count.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift Titling.Transcript.Line.wrap comparison",
+    "digest": "6fc6b8cd7ff0124b",
+    "claim": "unnoticeable",
+    "reason": "Where count is room itself the loop below finds no word that ends more than room after the start of its row, since at is at most count, so it gives the whole paragraph as one row from 0, as the guard does. The guard only saves that walk.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift lead arithmetic",
+    "digest": "6337d670eebcd65f-73bd38877070a6f3",
+    "claim": "safe",
+    "reason": "The length counts bytes of the word of mark, a string in memory, so it is far below Int.max and one more fits.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift rows arithmetic",
+    "digest": "1f3c75ee87a81598-e3731346c44fffed",
+    "claim": "safe",
+    "reason": "Int(clamping:) of a count is 0 or more, and lead, computed above, is 0 or the length of a word in memory and 1, so the difference lies between -Int.max and Int.max.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift rows arithmetic",
+    "digest": "0962b0c76b056810-e3731346c44fffed",
+    "claim": "safe",
+    "reason": "offset counts bytes of the paragraphs before and start bytes of this one, all bytes of text, a string in memory, whose size is at most Int.max.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift rows arithmetic",
+    "digest": "36c404c6035dd90c-e3731346c44fffed",
+    "claim": "safe",
+    "reason": "count counts bytes of one paragraph and each paragraph is counted once, so offset is at most the number of bytes of text, a string in memory.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift wrap arithmetic",
+    "digest": "b02353f85840c445-449bc0149d58cf8a",
+    "claim": "safe",
+    "reason": "at starts at 0 and only grows, and firstAt is 0 or wordAt, an earlier value of at, so the difference lies from 0 to at.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift wrap index",
+    "digest": "62d22d872032ad77-449bc0149d58cf8a",
+    "claim": "safe",
+    "reason": "first is the start of paragraph or the start of a word the loop reached, and end is last, the end of a later word, set only from index, which stays within paragraph.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift wrap index",
+    "digest": "eb30cf918210f38c-449bc0149d58cf8a",
+    "claim": "safe",
+    "reason": "first is the start of paragraph or word, a value index had while it was before paragraph.endIndex, so it lies within paragraph.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift wrap range",
+    "digest": "d798bb6282b5be00-449bc0149d58cf8a",
+    "claim": "safe",
+    "reason": "first is the start of paragraph or of the word at which the row now held began, and end is last, the end of a word of that same row, so first is not after end.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift wrap unseen",
+    "digest": "2fd2f295eafeb08b-449bc0149d58cf8a",
+    "claim": "safe",
+    "reason": "The condition of the while around this line asks index < paragraph.endIndex, so there is an index after it.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.Line.swift wrap unseen",
+    "digest": "349ad4ea2831a8c3-449bc0149d58cf8a",
+    "claim": "safe",
+    "reason": "The condition of the inner while around this line asks index < paragraph.endIndex, so there is an index after it.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Transcript.swift rows arithmetic",
+    "digest": "2d0b2548e9474b2b-6f295ec2cc5c4528",
+    "claim": "safe",
+    "reason": "The sum counts the entries of the arrays rows of all settings, which stand in memory at once, so it is far below UInt.max.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.Typing.swift Titling.Typing.lit comparison",
+    "digest": "1dd52095da54cf65",
+    "claim": "unnoticeable",
+    "reason": "At the last stroke itself both ways give true: since is then zero, a loop stands at zero at time zero, and zero is below every blink above zero; for a blink that is not, the loop is refused and the catch gives true.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.swift recurring index",
+    "digest": "28a05fa7d4a89eee-8eb75bfad2a8d02f",
+    "claim": "safe",
+    "reason": "The other side is taken where elements is empty, so here its count is above 0, and the remainder of a UInt by the count, on this line, lies from 0 to the count less 1.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.swift standing arithmetic",
+    "digest": "bace0461efadd665",
+    "claim": "safe",
+    "reason": "This side is taken only where Double(guess) / Double(whole) > share, and share is above 0 by the guard, so guess is above 0.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.swift standing arithmetic",
+    "digest": "5138f403a7177df4",
+    "claim": "safe",
+    "reason": "lower is at most guess, which is share * Double(whole) rounded down with share at most 1 - 2^-53, so it is at most 2^63 - 2^10 and one more fits.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.swift standing conversion",
+    "digest": "35b4906a3aafd467",
+    "claim": "safe",
+    "reason": "The guards above leave 0 < share < 1, so share is at most 1 - 2^-53, and Double of a UInt is at most 2^64: the product lies from 0 to 2^64 - 2^11.",
+    "writer": 9771
+  },
+  {
+    "place": "Sources/Titling/Titling.swift standing conversion",
+    "digest": "de2906bc42275295",
+    "claim": "safe",
+    "reason": "The guards above leave 0 < share < 1, so share is at most 1 - 2^-53, and whole is an Int above 0, at most 2^63 as a Double: the product lies from 0 to 2^63 - 2^10.",
+    "writer": 9771
+  }
+]

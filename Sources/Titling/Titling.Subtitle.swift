@@ -16,6 +16,7 @@ extension Titling {
             self.style = style
             var words: [Word] = []
             let least = style.ink.size * style.least
+            let fits = style.measure > 0 && style.rows > .zero
             for (line, said) in lines.enumerated() {
                 var size = style.ink.size
                 var rows: [Range<Int>] = []
@@ -28,18 +29,22 @@ extension Titling {
                     let single = try style.ink.text("a", size: size).width
                     let space = pair - 2 * single
                     rows = Self.rows(widths, space: space, measure: style.measure)
-                    if rows.count <= Int(clamping: style.rows) || size < least { break }
+                    guard fits, rows.count > Int(clamping: style.rows), size >= least else { break }
                     size *= 0.9
                 }
                 var index = 0
                 for (row, span) in rows.enumerated() {
-                    let text = try style.ink.text(said[span].joined(separator: " "), size: size)
+                    let part = said[span]
+                    let text = try style.ink.text(part.joined(separator: " "), size: size)
                     let left = place[0] - text.width / 2
                     let baseline = place[1] - Double(rows.dropFirst(row + 1).count) * size * style.leading
-                    for position in span {
-                        let word = try style.ink.text(said[position], size: size)
-                        let through = try style.ink.text(said[span.lowerBound...position].joined(separator: " "), size: size)
-                        words.append(Word(text: word, x: left + through.width - word.width, baseline: baseline, size: size, line: line, index: index))
+                    var through = ""
+                    for word in part {
+                        through += word
+                        let set = try style.ink.text(word, size: size)
+                        let right = try left + style.ink.text(through, size: size).width
+                        words.append(Word(text: set, x: right - set.width, baseline: baseline, size: size, line: line, index: index))
+                        through += " "
                         index += 1
                     }
                 }
@@ -57,7 +62,7 @@ extension Titling.Subtitle {
     static func rows(_ widths: [Double], space: Double, measure: Double) -> [Range<Int>] {
         guard !widths.isEmpty else { return [] }
         let total = widths.reduce(0, +) + space * Double(widths.dropFirst().count)
-        var count = Swift.min(widths.count, Swift.max(1, Int((total / measure).rounded(.up))))
+        var count = Int(Swift.max(1, Swift.min(Double(widths.count), (total / measure).rounded(.up))))
         while true {
             let rows = rows(widths, space: space, count: count)
             let fits = rows.allSatisfy { row in row.count == 1 || widths[row].reduce(0, +) + space * Double(row.dropFirst().count) <= measure }
@@ -74,7 +79,7 @@ extension Titling.Subtitle {
         var width = 0.0
         for index in widths.indices {
             let added = width == 0 ? widths[index] : width + space + widths[index]
-            if width > 0, rows.count + 1 < count, Swift.abs(added - target) > Swift.abs(width - target) {
+            if width > 0, rows.count + 1 < count, (added - target).magnitude > (width - target).magnitude {
                 rows.append(from..<index)
                 from = index
                 width = widths[index]

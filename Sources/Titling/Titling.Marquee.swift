@@ -25,24 +25,23 @@ extension Titling {
 extension Titling.Marquee {
     public var rows: Cardinal {
         let tall = frame.ury.underlying - frame.lly.underlying
-        guard !lines.isEmpty, style.pitch > 0, tall > 0 else { return .zero }
-        return Cardinal(UInt((tall / style.pitch).rounded(.up)))
+        guard !lines.isEmpty, style.pitch > 0, tall > 0, let rows = UInt(exactly: (tall / style.pitch).rounded(.up)) else { return .zero }
+        return Cardinal(rows)
     }
 
-    func set(row: Ordinal) -> Typesetting.Text {
-        texts[Int(bitPattern: row) % texts.count]
+    func set(row: Ordinal) -> Typesetting.Text? {
+        Titling.recurring(row, in: texts)
     }
 
     public func unit(row: Ordinal) -> Double {
-        set(row: row).width + style.gap
+        Titling.recurring(row, in: texts) { $0.width + style.gap } ?? 0
     }
 
     public func offset(row: Ordinal, travel: Double) -> Double {
         let unit = unit(row: row)
-        let index = Int(bitPattern: row)
-        let own = travel + (style.starts.isEmpty ? 0 : style.starts[index % style.starts.count])
+        let own = travel + (Titling.recurring(row, in: style.starts) ?? 0)
         guard unit > 0, own.isFinite else { return 0 }
-        let moved = index % 2 == 0 ? own : -own
+        let moved = Int(bitPattern: row).isMultiple(of: 2) ? own : -own
         let wrapped = moved - (moved / unit).rounded(.down) * unit
         return wrapped < unit ? wrapped : 0
     }

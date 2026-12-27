@@ -32,20 +32,17 @@ extension Titling.Transcript.Line {
 
     func rows<Failure: Swift.Error>(within columns: Cardinal?, _ row: (Int, Swift.String) throws(Failure) -> Void) throws(Failure) {
         let room = columns.map { Swift.max(Int(clamping: $0) - lead, 1) }
-        let bytes = text.utf8
-        var paragraph = bytes.startIndex
+        var rest = text.utf8[...]
         var offset = 0
         while true {
-            var end = paragraph
+            let paragraph = rest.prefix { $0 != 0x0a }
             var count = 0
-            while end < bytes.endIndex, bytes[end] != 0x0a {
-                if bytes[end] & 0xc0 != 0x80 { count += 1 }
-                bytes.formIndex(after: &end)
-            }
-            try Self.wrap(bytes[paragraph..<end], count: count, within: room) { start, words throws(Failure) in try row(offset + start, words) }
-            guard end < bytes.endIndex else { return }
+            for byte in paragraph where byte & 0xc0 != 0x80 { count += 1 }
+            try Self.wrap(paragraph, count: count, within: room) { start, words throws(Failure) in try row(offset + start, words) }
+            rest = rest.drop { $0 != 0x0a }
+            guard !rest.isEmpty else { return }
             offset += count
-            paragraph = bytes.index(after: end)
+            rest = rest.dropFirst()
         }
     }
 

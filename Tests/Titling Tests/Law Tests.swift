@@ -119,4 +119,40 @@ import Testing
         #expect(Picture(subtitle, at: .hidden).elements.isEmpty)
         #expect(Picture(subtitle, at: .resting(5)).elements.count == 5)
     }
+
+    @Test func `the count standing at a share is the greatest whose own share is not above it`() {
+        for count in [1, 2, 3, 7, 10, 49, 1000] as [Cardinal] {
+            let whole = Int(bitPattern: count)
+            for number in 0...whole {
+                #expect(Titling.standing(Double(number) / Double(whole), of: count) == Cardinal(UInt(number)))
+            }
+        }
+        #expect(Titling.standing(0.5, of: 3) == 1)
+        #expect(Titling.standing((5.0 / 6).nextDown, of: 6) == 4)
+        #expect(Titling.standing(0.5, of: .zero) == .zero)
+        #expect(Titling.standing(-1, of: 3) == .zero)
+        #expect(Titling.standing(.nan, of: 3) == .zero)
+        #expect(Titling.standing(2, of: 3) == 3)
+        #expect(Titling.standing(2, of: .max) == .max)
+        #expect(Titling.standing(1, of: .max) == .max)
+        #expect(Titling.standing((1.0).nextDown, of: .max) < .max)
+        #expect(Titling.standing(0.5, of: .max) == Cardinal(UInt(1) << 63))
+        #expect(Titling.standing((1.0).nextDown, of: Cardinal(UInt(Int.max))) < Cardinal(UInt(Int.max)))
+    }
+
+    @Test func `a row's standing glyphs are the count less those before it, from none to all, for any count`() throws {
+        let text = try Tests.transcript(Fonts.mono).typed.text("ABCD")
+        let row = Titling.Transcript.Row(start: 3, text: text)
+        #expect(([0, 3, 4, 6, 7, 9, .max] as [Cardinal]).map { row.standing($0) } == [0, 0, 1, 3, 4, 4, 4])
+        #expect(row.path(standing: 0).subpaths.isEmpty)
+        #expect(row.path(standing: 2).subpaths == Array(row.paths.prefix(2).flatMap(\.subpaths)))
+        #expect(row.path(standing: .max) == Picture.Plane.Path(text.path))
+        let far = Titling.Transcript.Row(start: .max, text: text)
+        #expect(far.standing(Cardinal(UInt(Int.max))) == .zero)
+    }
+
+    @Test func `a line not yet shown draws nothing, whatever its other parts do`() throws {
+        let transcript = try Titling.Transcript([.init(.prompt(">"), "one")], at: Picture.Plane.Point<2>([10, 40]), style: Tests.transcript(Fonts.mono))
+        #expect(Picture(transcript, at: .init([.init(shown: 0, caret: 1)])) == .empty)
+    }
 }

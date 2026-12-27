@@ -71,13 +71,12 @@ extension Titling.Readout {
 
 extension Titling.Readout.Style {
     public func lit(heat: Double, finished: Double) -> Picture.Color {
-        let clamp = { (value: Double) in value.clamped(to: 0...1) }
         guard let last = accent.indices.last else { return finish }
-        let place = clamp(heat) * Double(last)
-        let low = Swift.min(Int(place.rounded(.down)), last)
+        let place = heat > 0 ? Swift.min(heat, 1) * Double(last) : 0
+        let low = Int(place.rounded(.down))
         let high = Swift.min(low + 1, last)
         let warm = accent[low].interpolated(inOklabTo: accent[high], at: place - Double(low))
-        return warm.interpolated(inSRGBTo: finish, at: clamp(finished))
+        return warm.interpolated(inSRGBTo: finish, at: finished.clamped(to: 0...1))
     }
 }
 

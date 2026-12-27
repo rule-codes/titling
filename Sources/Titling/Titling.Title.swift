@@ -13,7 +13,7 @@ extension Titling {
 
         let cap: Double
 
-        let looks: [Int]
+        let looks: [Ordinal]
 
         public init(
             _ runs: [Swift.String],
@@ -27,9 +27,9 @@ extension Titling {
             self.style = style
             self.text = try style.ink.text(runs.joined())
             self.cap = try Typesetting.Metrics(font: style.ink.font, size: style.ink.size).cap
-            var looks: [Int] = []
-            for (run, words) in runs.enumerated() {
-                looks += Swift.Array(repeating: style.runs.isEmpty ? 0 : run % style.runs.count, count: Int(bitPattern: Typesetting.Text.length(of: words)))
+            var looks: [Ordinal] = []
+            for (run, words) in zip(0..<UInt(runs.count), runs) {
+                looks += (0..<UInt(Typesetting.Text.length(of: words))).map { _ in Ordinal(run) }
             }
             self.looks = looks
         }
@@ -38,13 +38,11 @@ extension Titling {
 
 extension Titling.Title {
     public func letters(at moment: Moment) -> [Letter] {
-        guard !style.runs.isEmpty else { return [] }
         let start = place[0] - anchor.indent(of: 0, in: text.width, direction: .leftToRight)
         let baseline = place[1]
         var letters: [Letter] = []
-        for (position, (glyph, entered)) in zip(text.glyphs, moment.letters).enumerated() where entered > 0 {
-            guard let box = glyph.path.boundingBox else { continue }
-            let look = style.runs[looks.isEmpty ? 0 : looks[Swift.min(position, looks.endIndex - 1)]]
+        for ((glyph, run), entered) in zip(zip(text.glyphs, looks), moment.letters) where entered > 0 {
+            guard let look = Titling.recurring(run, in: style.runs), let box = glyph.path.boundingBox else { continue }
             let middle = (x: (box.llx.underlying + box.urx.underlying) / 2, y: -cap / 2)
             let due = 1 - entered
             let transform = Picture.Transform.translation(x: start + middle.x, y: baseline + middle.y + due * look.rise * style.ink.size)

@@ -41,19 +41,18 @@ extension Titling.Headline {
     }
 
     public func placements(at moment: Moment) -> [Placement] {
-        let baselines = baselines(opened: moment.opened)
         var placements: [Placement] = []
-        for (index, state) in zip(lines.indices, moment.lines) where state.risen > 0 && state.gone < 1 {
+        for (((line, text), baseline), state) in zip(zip(zip(lines, texts), baselines(opened: moment.opened)), moment.lines) where state.risen > 0 && state.gone < 1 {
             let lift = ((1 - state.risen) - state.gone) * size * style.rise
-            let (top, bottom) = style.slot.span(baseline: baselines[index], size: size)
+            let (top, bottom) = style.slot.span(baseline: baseline, size: size)
             let slot = Picture.Plane.Rectangle(
                 llx: .quantized(place[0] - style.span / 2),
                 lly: .quantized(top),
                 urx: .quantized(place[0] + style.span / 2),
                 ury: .quantized(bottom)
             )
-            let point = Picture.Plane.Point<2>([place[0] + lines[index].offset + state.drift, baselines[index] + lift])
-            placements.append(Placement(text: texts[index], point: point, slot: Picture.Plane.Path(slot)))
+            let point = Picture.Plane.Point<2>([place[0] + line.offset + state.drift, baseline + lift])
+            placements.append(Placement(text: text, point: point, slot: Picture.Plane.Path(slot)))
         }
         return placements
     }

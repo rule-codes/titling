@@ -87,17 +87,21 @@ extension Titling.Passage {
             x = (x > 0 ? x + space : 0) + widths[index]
         }
         if from < widths.count { rows.append(from..<widths.count) }
-        guard rows.count > 1, let last = rows.indices.last else { return rows }
-        func wide(_ row: Range<Int>) -> Double {
-            row.reduce(0) { $0 + widths[$1] } + space * Double(row.dropFirst().count)
+        guard rows.count > 1, rows.popLast() != nil, let above = rows.popLast() else { return rows }
+        func wide(_ row: Swift.ArraySlice<Double>) -> Double {
+            row.reduce(0, +) + space * Double(row.dropFirst().count)
         }
-        while rows[last - 1].count > 2 {
-            let (above, below) = (rows[last - 1], rows[last])
-            guard below.count == 1 || wide(below) < orphan * wide(above) else { break }
-            let (shorter, longer) = (above.lowerBound..<(above.upperBound - 1), (below.lowerBound - 1)..<below.upperBound)
-            guard below.count == 1 || wide(longer) <= wide(shorter) else { break }
-            (rows[last - 1], rows[last]) = (shorter, longer)
+        let pair = widths[above.lowerBound...]
+        var (upper, lower) = (pair.prefix(above.count), pair.dropFirst(above.count))
+        while upper.count > 2 {
+            guard lower.count == 1 || wide(lower) < orphan * wide(upper) else { break }
+            let shorter = upper.dropLast()
+            let longer = pair.dropFirst(shorter.count)
+            guard lower.count == 1 || wide(longer) <= wide(shorter) else { break }
+            (upper, lower) = (shorter, longer)
         }
+        rows.append(upper.indices)
+        rows.append(lower.indices)
         return rows
     }
 
@@ -124,20 +128,24 @@ extension Titling.Passage {
                 }
             }
             if matched { return start..<start + length }
-            guard starts.next() != nil else { return nil }
+            _ = starts.next()
             start += 1
         }
+    }
+
+    func within(_ mark: Range<Int>) -> Range<Int> {
+        mark.clamped(to: words.indices)
     }
 
     public func stretches(of mark: Range<Int>) -> [(from: Double, to: Double, baseline: Double)] {
         var stretches: [(from: Double, to: Double, baseline: Double)] = []
         var row: Int?
-        let within = mark.clamped(to: 0..<words.count)
+        let within = within(mark)
         for index in within {
             let word = words[index]
-            let right = word.x + (index == within.upperBound - 1 ? word.bare : word.text.width)
-            if word.row == row, let last = stretches.indices.last {
-                stretches[last].to = right
+            let right = word.x + (index == within.last ? word.bare : word.text.width)
+            if word.row == row, let last = stretches.popLast() {
+                stretches.append((last.from, right, last.baseline))
             } else {
                 stretches.append((word.x, right, word.baseline))
                 row = word.row
