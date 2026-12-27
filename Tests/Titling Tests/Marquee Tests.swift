@@ -121,6 +121,9 @@ import Testing
         style.pitch = 0
         let flat = try Titling.Marquee(["A"], in: Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1200, ury: 600), style: style)
         #expect(flat.rows == .zero)
+        style.pitch = .leastNonzeroMagnitude
+        let dense = try Titling.Marquee(["A"], in: Picture.Plane.Rectangle(llx: 0, lly: 0, urx: 1200, ury: 600), style: style)
+        #expect(dense.rows == .zero)
     }
 
     @Test func `the last row that can be named takes its line, start and way in turn like any other`() throws {
