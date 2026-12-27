@@ -9,75 +9,9 @@
 
     extension Allocations {
         private static let written1: Swift.Double = 1.5
-        private static let written2: Byte = Byte(bitPattern: 1)
-        private static let written3: [Byte] = [Self.written2]
-        private static let written4: ISO.`14496`.`22`.HeadTable = ISO.`14496`.`22`.HeadTable()
-        private static let written5: Swift.Int16 = 1
-        private static let written6: Swift.UInt16 = 1
-        private static let written7: ISO.`14496`.`22`.HheaTable = ISO.`14496`.`22`.HheaTable(
-            ascender: Self.written5,
-            descender: Self.written5,
-            lineGap: Self.written5,
-            advanceWidthMax: Self.written6,
-            numberOfHMetrics: Self.written6
-        )
-        private static let written8: ISO.`14496`.`22`.LongHorMetric = ISO.`14496`.`22`.LongHorMetric(advanceWidth: Self.written6, leftSideBearing: Self.written5)
-        private static let written9: [ISO.`14496`.`22`.LongHorMetric] = [Self.written8]
-        private static let written10: [Swift.Int16] = [Self.written5]
-        private static let written11: ISO.`14496`.`22`.HmtxTable = ISO.`14496`.`22`.HmtxTable(
-            hMetrics: Self.written9,
-            leftSideBearings: Self.written10,
-            numberOfHMetrics: Self.written6
-        )
-        private static let written12: ISO.`14496`.`22`.MaxpTable = ISO.`14496`.`22`.MaxpTable(numGlyphs: Self.written6)
-        private static let written13: ISO.`14496`.`22`.PlatformID = ISO.`14496`.`22`.PlatformID.unicode
-        private static let written14: Swift.UInt32 = 1
-        private static let written15: ISO.`14496`.`22`.EncodingRecord = ISO.`14496`.`22`.EncodingRecord(
-            platformID: Self.written13,
-            encodingID: Self.written6,
-            subtableOffset: Self.written14
-        )
-        private static let written16: [ISO.`14496`.`22`.EncodingRecord] = [Self.written15]
-        private static let written17: [Swift.UInt32: Swift.UInt16] = [Self.written14: Self.written6]
-        private static let written18: ISO.`14496`.`22`.CmapTable = ISO.`14496`.`22`.CmapTable(
-            version: Self.written6,
-            encodingRecords: Self.written16,
-            unicodeMapping: Self.written17
-        )
-        private static let written19: ISO.`14496`.`22`.NameID = ISO.`14496`.`22`.NameID.copyright
-        private static let written20: ISO.`14496`.`22`.NameRecord = ISO.`14496`.`22`.NameRecord(
-            platformID: Self.written13,
-            encodingID: Self.written6,
-            languageID: Self.written6,
-            nameID: Self.written19,
-            length: Self.written6,
-            stringOffset: Self.written6
-        )
-        private static let written21: [ISO.`14496`.`22`.NameRecord] = [Self.written20]
         private static let written22: Swift.String = "a"
-        private static let written23: [ISO.`14496`.`22`.NameID: Swift.String] = [Self.written19: Self.written22]
-        private static let written24: ISO.`14496`.`22`.NameTable = ISO.`14496`.`22`.NameTable(format: Self.written6, nameRecords: Self.written21, strings: Self.written23)
-        private static let written25: ISO.`14496`.`22`.Fixed = ISO.`14496`.`22`.Fixed(integer: Self.written5, fraction: Self.written6)
-        private static let written26: Swift.Bool = true
-        private static let written27: ISO.`14496`.`22`.PostTable = ISO.`14496`.`22`.PostTable(
-            version: Self.written25,
-            italicAngle: Self.written1,
-            underlinePosition: Self.written5,
-            underlineThickness: Self.written5,
-            isFixedPitch: Self.written26
-        )
-        private static let written28: ISO.`14496`.`22`.FontFile = ISO.`14496`.`22`.FontFile(
-            data: Self.written3,
-            head: Self.written4,
-            hhea: Self.written7,
-            hmtx: Self.written11,
-            maxp: Self.written12,
-            cmap: Self.written18,
-            name: Self.written24,
-            post: Self.written27
-        )
         private static let written29: Picture.Color = Picture.Color.black
-        private static let written30: Picture.Ink = Picture.Ink(font: Self.written28, size: Self.written1, color: Self.written29)
+        private static let written30: Picture.Ink = Picture.Ink(font: Self.font, size: Self.written1, color: Self.written29)
         private static let written31: Picture.Glow = Picture.Glow(deviation: Self.written1, strength: Self.written1)
         private static let written32: Picture.Glow? = Self.written31
         private static let written33: Titling.Transcript.Style.Caret = Titling.Transcript.Style.Caret(
@@ -201,25 +135,27 @@
         @Test
         func `A set title keeps the text it was laid out into`() {
             // CEILING: The counts beyond the values' own arrays are those of Picture.Ink.text.
-            Self.record("Titling.Caption.init(_:at:anchor:style:)", expected: 5) {
+            Self.record("Titling.Caption.init(_:at:anchor:style:)", expected: 22) {
                 do { Benchmark.consume(try Titling.Caption(Self.written41, at: Self.written43, anchor: Self.written44, style: Self.written45)) } catch {}
             }
-            Self.record("Titling.Counter.init(_:at:anchor:style:)", expected: 6) {
+            Self.record("Titling.Counter.init(_:at:anchor:style:)", expected: 16) {
                 do { Benchmark.consume(try Titling.Counter(at: Self.written43, anchor: Self.written44, style: Self.written46)) } catch {}
             }
-            Self.record("Titling.Headline.init(_:at:region:style:)", expected: 5) { do { Benchmark.consume(try Titling.Headline(Self.written51, at: Self.written43, style: Self.written52)) } catch {} }
-            Self.record("Titling.Marquee.init(_:in:style:)", expected: 4) { do { Benchmark.consume(try Titling.Marquee(Self.written57, in: Self.written60, style: Self.written61)) } catch {} }
-            Self.record("Titling.Passage.init(_:marks:source:at:style:)", expected: 5) {
+            Self.record("Titling.Headline.init(_:at:region:style:)", expected: 18) {
+                do { Benchmark.consume(try Titling.Headline(Self.written51, at: Self.written43, style: Self.written52)) } catch {}
+            }
+            Self.record("Titling.Marquee.init(_:in:style:)", expected: 18) { do { Benchmark.consume(try Titling.Marquee(Self.written57, in: Self.written60, style: Self.written61)) } catch {} }
+            Self.record("Titling.Passage.init(_:marks:source:at:style:)", expected: 32) {
                 do { Benchmark.consume(try Titling.Passage(Self.written22, at: Self.written43, style: Self.written63)) } catch {}
             }
-            Self.record("Titling.Readout.init(_:of:total:at:anchor:style:)", expected: 5) {
+            Self.record("Titling.Readout.init(_:of:total:at:anchor:style:)", expected: 44) {
                 do { Benchmark.consume(try Titling.Readout(Self.written22, of: Self.written22, total: Self.written34, at: Self.written43, anchor: Self.written44, style: Self.written69)) } catch {}
             }
-            Self.record("Titling.Subtitle.init(_:at:style:)", expected: 4) { do { Benchmark.consume(try Titling.Subtitle(Self.written78, at: Self.written43, style: Self.written79)) } catch {} }
-            Self.record("Titling.Title.init(_:at:anchor:style:)", expected: 4) {
+            Self.record("Titling.Subtitle.init(_:at:style:)", expected: 90) { do { Benchmark.consume(try Titling.Subtitle(Self.written78, at: Self.written43, style: Self.written79)) } catch {} }
+            Self.record("Titling.Title.init(_:at:anchor:style:)", expected: 12) {
                 do { Benchmark.consume(try Titling.Title(Self.written57, at: Self.written43, anchor: Self.written44, style: Self.written82)) } catch {}
             }
-            Self.record("Titling.Transcript.init(_:at:style:)", expected: 4) { do { Benchmark.consume(try Titling.Transcript(Self.written87, at: Self.written43, style: Self.written36)) } catch {} }
+            Self.record("Titling.Transcript.init(_:at:style:)", expected: 21) { do { Benchmark.consume(try Titling.Transcript(Self.written87, at: Self.written43, style: Self.written36)) } catch {} }
         }
 
         @Test
