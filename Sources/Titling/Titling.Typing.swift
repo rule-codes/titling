@@ -6,14 +6,14 @@ extension Titling {
     @frozen public struct Typing: Hashable {
         public let series: Timeline.Series
 
-        public init(_ count: Cardinal, from start: Rational, to end: Rational, weights: some Swift.Sequence<Rational>) {
-            self.series = Timeline.Series(count, from: start, to: end, weights: weights)
+        public init(_ count: Cardinal, from start: Rational, to end: Rational, weights: some Swift.Sequence<Rational>) throws(Timeline.Series.Error) {
+            self.series = try Timeline.Series(count, from: start, to: end, weights: weights)
         }
     }
 }
 
 extension Titling.Typing {
-    public init(_ text: some Swift.StringProtocol, key: Threefry.Key, cadence: Cadence, from start: Rational, to end: Rational) {
+    public init(_ text: some Swift.StringProtocol, key: Threefry.Key, cadence: Cadence, from start: Rational, to end: Rational) throws(Timeline.Series.Error) {
         let jitter = Threefry.Jitter(key: key, spread: cadence.spread)
         var weights: [Rational] = []
         weights.reserveCapacity(text.utf8.dropLast().count)
@@ -24,7 +24,7 @@ extension Titling.Typing {
             previous = byte
             count += 1
         }
-        self.init(Cardinal(UInt(count)), from: start, to: end, weights: weights)
+        try self.init(Cardinal(UInt(count)), from: start, to: end, weights: weights)
     }
 }
 

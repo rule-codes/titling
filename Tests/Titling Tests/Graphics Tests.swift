@@ -116,7 +116,7 @@ import Timeline
     @Test func `typing strikes its first key at the start and its last at the end, at the weights' gaps`() throws {
         let start = try Rational(numerator: 1, denominator: 2)
         let end = try Rational(numerator: 3, denominator: 2)
-        let typing = Titling.Typing(4, from: start, to: end, weights: [Rational(1), Rational(2), Rational(1)])
+        let typing = try Titling.Typing(4, from: start, to: end, weights: [Rational(1), Rational(2), Rational(1)])
         #expect(typing.strokes == [start, try Rational(numerator: 3, denominator: 4), try Rational(numerator: 5, denominator: 4), end])
         #expect(typing.standing(at: .zero) == 0)
         #expect(typing.standing(at: start) == 1)

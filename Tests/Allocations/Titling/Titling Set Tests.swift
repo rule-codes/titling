@@ -223,13 +223,19 @@
         }
 
         @Test
-        func `Typing keeps its instants in one array`() {
-            Self.record("Titling.Typing.init(_:from:to:weights:)", expected: 1) { Benchmark.consume(Titling.Typing(Self.written34, from: Self.written88, to: Self.written88, weights: Self.written89)) }
-            Self.record("Titling.Typing.init(_:key:cadence:from:to:)", expected: 1) {
-                Benchmark.consume(Titling.Typing(Self.written22, key: Self.written91, cadence: Self.written92, from: Self.written88, to: Self.written88))
+        func `Typing keeps its instants in one array`() throws {
+            Self.record("Titling.Typing.init(_:from:to:weights:)", expected: 1) {
+                do { Benchmark.consume(try Titling.Typing(Self.written34, from: Self.written88, to: Self.written88, weights: Self.written89)) } catch {}
             }
-            let typing = Titling.Typing(Self.written34, from: Self.written88, to: Self.written88, weights: Self.written89)
+            Self.record("Titling.Typing.init(_:key:cadence:from:to:)", expected: 1) {
+                do { Benchmark.consume(try Titling.Typing(Self.written22, key: Self.written91, cadence: Self.written92, from: Self.written88, to: Self.written88)) } catch {}
+            }
+            let typing = try Titling.Typing(Self.written34, from: Self.written88, to: Self.written88, weights: Self.written89)
             Self.record("Titling.Transcript.Line.Moment.init(_:at:blink:)", expected: 0) { Benchmark.consume(Titling.Transcript.Line.Moment(typing, at: Self.written88, blink: Self.written88)) }
+            Self.record("Titling.Typing.strokes", expected: 0) { Benchmark.consume(typing.strokes) }
+            Self.record("Titling.Typing.standing(at:)", expected: 0) { Benchmark.consume(typing.standing(at: Self.written88)) }
+            Self.record("Titling.Typing.share(at:)", expected: 0) { Benchmark.consume(typing.share(at: Self.written88)) }
+            Self.record("Titling.Typing.lit(at:blink:)", expected: 0) { Benchmark.consume(typing.lit(at: Self.written88, blink: Self.written88)) }
         }
     }
 #endif
