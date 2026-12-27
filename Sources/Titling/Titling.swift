@@ -1,6 +1,6 @@
 public import Picture
 
-@frozen public enum Titling {}
+public enum Titling {}
 
 extension Titling {
     public static func standing(_ share: Double, of count: Cardinal) -> Cardinal {
