@@ -33,7 +33,7 @@ import Timeline
     }
 
     @Test func `without spread a gap is a plain gap, times the word's before a word and the space's before a space`() throws {
-        let even = Titling.Typing.Cadence(spread: .zero, word: try Rational(numerator: 3, denominator: 2), space: try Rational(numerator: 7, denominator: 10))
+        let even = Titling.Typing.Cadence(spread: try Threefry.Jitter.Spread(.zero), word: try Rational(numerator: 3, denominator: 2), space: try Rational(numerator: 7, denominator: 10))
         let typing = Titling.Typing("ab c", key: Threefry.Key(9, 9), cadence: even, from: .zero, to: try Rational(numerator: 16, denominator: 5))
         #expect(typing.strokes == [.zero, Rational(1), try Rational(numerator: 17, denominator: 10), try Rational(numerator: 16, denominator: 5)])
     }

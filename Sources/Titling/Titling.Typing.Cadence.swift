@@ -1,16 +1,16 @@
 public import Picture
-import Threefry
+public import Threefry
 import Timeline
 
 extension Titling.Typing {
     @frozen public struct Cadence: Hashable {
-        public var spread: Rational
+        public var spread: Threefry.Jitter.Spread
 
         public var word: Rational
 
         public var space: Rational
 
-        public init(spread: Rational, word: Rational, space: Rational) {
+        public init(spread: Threefry.Jitter.Spread, word: Rational, space: Rational) {
             self.spread = spread
             self.word = word
             self.space = space
@@ -20,9 +20,9 @@ extension Titling.Typing {
 
 extension Titling.Typing.Cadence {
     public static let hand: Self = {
-        do throws(Rational.Error) {
+        do {
             return Self(
-                spread: try Rational(numerator: 1, denominator: 2),
+                spread: try Threefry.Jitter.Spread(.half),
                 word: try Rational(numerator: 3, denominator: 2),
                 space: try Rational(numerator: 7, denominator: 10)
             )
