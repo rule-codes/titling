@@ -22,7 +22,7 @@ extension Titling.Transcript.Row {
 
     public func path(standing count: Cardinal) -> Picture.Plane.Path {
         let count = UInt(count)
-        return count >= UInt(paths.count) ? Picture.Plane.Path(text.path) : Picture.Plane.Path(subpaths: zip(0..<count, paths).flatMap(\.1.subpaths))
+        return count >= UInt(paths.count) ? Picture.Plane.Path(text.path) : Picture.Plane.Path(subpaths: zip(0..<count, paths).flatMap({ $0.1.subpaths }))
     }
 }
 

@@ -42,7 +42,7 @@ extension Titling {
                     let bare = trimmed.count == said.count || trimmed.isEmpty ? word.width : try style.ink.text(Swift.String(trimmed)).width
                     set.append((word, bare))
                 }
-                for span in Self.rows(set.map(\.text.width), space: space, measure: style.measure) {
+                for span in Self.rows(set.map({ $0.text.width }), space: space, measure: style.measure) {
                     var x = 0.0
                     for index in span {
                         let left = x > 0 ? x + space : 0

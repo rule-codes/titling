@@ -15,7 +15,7 @@ extension Titling {
             self.place = place
             self.region = region
             self.style = style
-            let block = try style.ink.text(lines.map(\.text).joined(separator: "\n"))
+            let block = try style.ink.text(lines.map({ $0.text }).joined(separator: "\n"))
             let size = block.size(fitting: style.measure, maximum: style.ink.size)
             self.size = size
             self.cap = try Typesetting.Metrics(font: style.ink.font, size: size).cap
